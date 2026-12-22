@@ -1,10 +1,12 @@
 # Eco-conscious design solutions
 
-A one-page website for a list of 197 eco-conscious design solutions, in seven sections: furniture, architecture, packaging, fashion, transportation, products and energy. Readers can search, filter by section or material, and save entries to a shortlist.
+A website for a list of 197 eco-conscious design solutions, in seven sections: furniture, architecture, packaging, fashion, transportation, products and energy. Readers can search, filter by section or material, and save entries to a shortlist. Every entry also has a page of its own.
 
 ## See it
 
-Open `index.html` in a browser. It is self-contained apart from two Google Fonts, so any static host can serve it.
+https://btodder.github.io/eco-design-solutions/
+
+It is plain HTML, so any static host can serve it. To try it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 ## Change it
 
@@ -13,8 +15,10 @@ Open `index.html` in a browser. It is self-contained apart from two Google Fonts
 | An entry | `data/entries.json` |
 | The picture at the top | `src/scene.svg` |
 | Colours and layout | `src/style.css` |
-| Behaviour and material patterns | `src/app.js` |
-| Page text | `src/template.html` |
+| Text of the main page and footer | `src/template.html` |
+| Entry page layout, material notes and questions, material patterns | `src/shared.js` |
+| How the main page behaves | `src/app.js` |
+| How an entry page behaves, and its outer HTML | `src/entry.js`, `src/entry.html` |
 
 Then rebuild (Node 18 or later, nothing to install):
 
@@ -22,7 +26,7 @@ Then rebuild (Node 18 or later, nothing to install):
 npm run build
 ```
 
-The build checks the data (numbering, repeated titles, unknown materials, source links) and writes `index.html`. Don't edit `index.html` by hand.
+The build checks the data (numbering, repeated titles, unknown materials, source links) and writes `index.html`, `entries/`, `assets/` and `sitemap.xml`. Commit those, but don't edit them by hand. It also writes `dist/single.html`, a one-file copy where entries open inside the page.
 
 ## Entry fields
 
@@ -34,5 +38,6 @@ The build checks the data (numbering, repeated titles, unknown materials, source
 
 ## Good to know
 
+- The material notes and questions on entry pages are general. They describe the material, not the product, and carry no sources.
 - Nine entries (4, 17, 26, 36, 61, 132, 142, 184 and 186) were researched and rewritten in December 2026 and carry source links. The rest have not all been checked against sources.
-- Shortlists are kept in the reader's browser. When the page runs as a claude.ai artifact, they are kept with the reader's account instead.
+- Shortlists are kept in the reader's browser. When the one-file copy runs as a claude.ai artifact, they are kept with the reader's account instead.
