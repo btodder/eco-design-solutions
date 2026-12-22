@@ -33,11 +33,12 @@ The build checks the data (numbering, repeated titles, unknown materials, source
 - `n`: the number, in order across the whole list.
 - `material`: one of wood, bamboo, cork, plants, mycelium, seaweed, paper, textiles, plastics, rubber, metal, glass, earth, energy or systems.
 - `title` and `text`.
-- `source` (optional): an https link, shown as "Source".
+- `detail` (optional): a sentence or two of extra facts from the source, shown on the entry's page.
+- `source`: an https link, shown as "Source".
 - `formerId` (optional): the link name an entry had before it was retitled. It keeps old links and saved entries working. Links are the title in lower case with hyphens.
 
 ## Good to know
 
-- The material notes and questions on entry pages are general. They describe the material, not the product, and carry no sources.
-- Nine entries (4, 17, 26, 36, 61, 132, 142, 184 and 186) were researched and rewritten in December 2026 and carry source links. The rest have not all been checked against sources.
+- The material notes and questions on entry pages are general. They describe the material, not the product. Each links to a Wikipedia article for background.
+- Every entry was checked against one published source in December 2026. Some of those sources are the makers' own pages, so their figures are claims, not independent findings.
 - Shortlists are kept in the reader's browser. When the one-file copy runs as a claude.ai artifact, they are kept with the reader's account instead.

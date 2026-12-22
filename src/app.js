@@ -8,7 +8,7 @@ document.querySelector('.scene').id='scene';
 
 const secs=JSON.parse($('data').textContent),all=flatten(secs);
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-for(const e of all)e.k=fold([e.t,e.d,e.sec,MATS[e.m][0]].join(' '));
+for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0]].join(' '));
 // Entries have their own files on the public site; the single-file copy opens them inside the page
 const link=e=>PAGES?`entries/${e.id}/`:'#'+e.id;
 // Renamed entries keep their old links and saves

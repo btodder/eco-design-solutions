@@ -19,7 +19,7 @@ bamboo:['Bamboo is a grass that regrows from its roots after cutting. Most bambo
 cork:['Cork is the outer bark of the cork oak. It is stripped by hand about every nine years and grows back, so the tree is not felled.','Is it solid cork, or granules held by a binder?','If there is a binder or backing, what is it made of?','Does it include recycled cork, such as used bottle stoppers?'],
 plants:['This group covers crop fibers, straw, husks, leaves and fruit waste. Many of these materials need a binder or coating to hold together, and that part is often a plastic.','What share of the finished material is plant, by weight?','What is the binder or coating?','Does it compost at home, only in an industrial plant, or not at all?'],
 mycelium:['Mycelium is the root-like network of a fungus. It grows through plant waste and binds it into a solid, then heat or drying stops the growth.','Is it on sale now, or still a trial or prototype?','How does it perform against damp, load and fire?','Is it coated, and does the coating still compost?'],
-seaweed:['Seaweed and algae can grow without farmland or fertilizer. As materials they tend to be sensitive to water, so where they are used matters.','Is it farmed, or gathered from the wild?','How does it cope with moisture and handling?','What should happen to it after use?'],
+seaweed:['Seaweed is grown in the sea and needs little fertilizer or fresh water. As materials they tend to be sensitive to water, so where they are used matters.','Is it farmed, or gathered from the wild?','How does it cope with moisture and handling?','What should happen to it after use?'],
 paper:['Paper and card are widely recycled. Fibers get shorter each time, so some new fiber has to join the cycle.','How much is recycled, and how much of that came from consumers?','Is there a coating, film or glue that stops it being recycled?','What happens when it gets wet?'],
 textiles:['A fabric\u2019s impact comes from its fiber, its dyeing and finishing, and above all how long it stays in use.','Is it one fiber or a blend? Blends are harder to recycle.','Are the fiber, dyes and finishes certified, for example to GOTS or OEKO-TEX?','Can it be washed, mended or re-covered?'],
 plastics:['Recycled and plant-based plastics can cut the need for new oil, but they are still plastics. Long use and a real recycling route are what make the difference.','How much is recycled, and is it from consumers or from factory scrap?','Is it a single plastic, so it can be recycled again?','Does the maker take it back?'],
@@ -29,6 +29,8 @@ glass:['Glass takes a lot of heat to melt, though bottles and jars can be recycl
 earth:['Earth, stone and concrete are heavy and store heat well. In concrete, the cement causes most of the carbon footprint.','How much cement does it contain, if any?','How close is the source to the site?','Do local codes allow it, and who can engineer it?'],
 energy:['What an energy product saves depends on where it is installed, how it is used and how clean the local grid already is.','What has it measured in conditions like yours?','How long should it last, and what does the warranty cover?','Can parts such as batteries be replaced, and is it taken back?'],
 systems:['This is a way of doing things more than a material. Results depend on the design, the climate or city around it, and the upkeep.','What have comparable projects measured after a few years?','Who will run and maintain it?','Do local rules help it or stand in its way?']};
+// Background reading for each note: a Wikipedia article
+const READ={wood:'Carbon sequestration',bamboo:'Bamboo',cork:'Cork (material)',plants:'Biocomposite',mycelium:'Mycelium-based materials',seaweed:'Seaweed farming',paper:'Paper recycling',textiles:'Textile recycling',plastics:'Plastic recycling',rubber:'Vulcanization',metal:'Scrap',glass:'Glass recycling',earth:'Environmental impact of concrete',energy:'Life-cycle greenhouse gas emissions of energy sources',systems:'Post-occupancy evaluation'};
 // Draw one repeating tile per material, from a fixed seed so it never changes
 let seed=7;const r=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return +(b+(a-b)*seed/2147483647).toFixed(1)},
 many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
@@ -58,7 +60,7 @@ for(const k in MATS)tiles[k]=ART[k]();
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),
 sw=(m,i=0)=>`class="sw" style="--c:${MATS[m][1]};--i:var(--i-${m});--p:${i*37%110}px ${i*61%110}px"`,
 slug=t=>t.normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/[\s_-]+/g,'-'),
-flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,src:e.source,was:e.formerId,id:slug(e.title)})));
+flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,more:e.detail,src:e.source,was:e.formerId,id:slug(e.title)})));
 const MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 // Up to six neighbors: same material and section first, then same material, then same section
 function related(e,all){
@@ -69,10 +71,10 @@ function related(e,all){
 function entryPage(e,all,home,link){
   const [note,...ask]=NOTES[e.m],mat=MATS[e.m][0],L=LOOK[e.s],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0],same=all.filter(x=>x.m===e.m).length;
   return `<main class="page"><div class="top" style="--sb:${L.bg};${L.ink?`--si:${L.ink}`:''}"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
-<h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>
+<h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd></div>`:''}</dl>
 <div class="acts"><button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div></div><div ${sw(e.m,e.n)}></div></div>
-<section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="${home}#material-${e.m}">See all ${same} entries in this group</a></p></div><div><h2>Before you specify it</h2><ul>${ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></section>
+<section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p><p><a href="${home}#material-${e.m}">See all ${same} entries in this group</a></p></div><div><h2>Before you specify it</h2><ul>${ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></section>
 <section class="more"><div class="in"><h2>Related entries</h2><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}></i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></div></section>
 <nav class="turn" aria-label="Previous and next entry">${[[prev,'Previous'],[next,'Next']].map(([x,w])=>`<a href="${link(x)}" style="--sb:${LOOK[x.s].bg};${LOOK[x.s].ink?`--si:${LOOK[x.s].ink}`:''}"><small>${w}</small><b>${esc(x.t)}</b></a>`).join('')}</nav></main>`;
 }

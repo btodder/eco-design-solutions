@@ -76,6 +76,7 @@ mark{background:var(--mark);color:light-dark(#12261d,#fff);border-radius:2px}
 .crumb{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 auto}.crumb a{color:inherit;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
 .page h1{margin-top:28px;overflow-wrap:break-word}
 .text{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:18px 0 24px;max-width:34em}
+.detail{font-size:17px;line-height:1.5;margin:-8px 0 24px;max-width:36em}
 dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 26px}dt{font-size:14px;opacity:.8}dd{margin:0;font-weight:600;font-size:17px}dd a{color:inherit;text-underline-offset:4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .top .btn{display:flex;align-items:center;gap:9px;background:var(--si,var(--ink));color:light-dark(#fff,#12261d)}
