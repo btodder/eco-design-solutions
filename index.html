@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Eco-conscious design solutions</title>
+<meta name="claude:search" content="A website for a list of 197 eco-conscious design solutions in furniture, architecture, packaging, fashion, transport, products and energy. It opens on an illustrated timber house whose parts lead to each section, then a wall of 15 material swatches and seven full-width coloured sections. Search, filter by section or material, and save entries to a shortlist. Also: sustainable design directory, green materials library.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1814);--ink:light-dark(#12261d,#eef4ee);--field:light-dark(#fff,#1b2a23);--peel:#ff8a3d;--kelp:light-dark(#143126,#0a1d16);--mark:light-dark(#ffb37d,#8a4312);
+--sky:light-dark(#8fd3ea,#0f2440);--sky2:light-dark(#e3f4e6,#3b5674);--sun:light-dark(#fff2b8,#f3f0dc);--h1:light-dark(#a5d6cf,#2b4a5e);--h2:light-dark(#79bd9f,#1f4746);--h3:light-dark(#58a077,#193b33);--grass:light-dark(#3f8a4f,#17402c);--grass2:light-dark(#2f7340,#1f5238);--leaf:light-dark(#4f9a4a,#2c6a45);--leaf2:light-dark(#2f7340,#1b4a31);--room:light-dark(#fbe3b0,#ffd27a);--room2:light-dark(#efb978,#d98a3f);--night:light-dark(#bfe6ef,#1a3556);--rope:light-dark(#4b3a26,#cdbb9a);--shade:light-dark(#1f4d2c88,#06140eaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.in{max-width:1304px;margin:auto;padding-inline:max(16px,2.5vw)}
+h1,h2,h3,.logo{font-family:Gabarito,Figtree,system-ui,sans-serif;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--peel);outline-offset:2px}
+.sw{background-color:var(--c);background-image:var(--i);background-size:110px;background-position:var(--p)}
+/* first screen */
+.hero{background:var(--sky);overflow:hidden}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-top:8px}
+nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.logo{font-size:20px;font-weight:700;margin-inline-end:auto}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 48px;align-items:end;padding-block:clamp(16px,2.4vw,34px) 8px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
+.lead p{margin:0 0 12px;font-size:17px;max-width:52ch}
+.btn{min-height:46px;padding:0 18px;border-radius:23px;background:var(--ink);color:var(--bg);font-weight:600}
+.btn:hover{background:color-mix(in srgb,var(--ink) 84%,var(--peel))}
+.stage{position:relative}
+.scene{display:block;width:100%}
+.pic{position:relative}.spin{position:absolute;left:75.625%;top:8.65%;width:15.97%;will-change:rotate;animation:spin 16s linear infinite}@keyframes spin{to{rotate:360deg}}
+.pin{position:absolute;translate:-50% -50%;min-height:44px;padding:6px 14px;border-radius:22px;background:#fff;color:#12261d;font-weight:600;font-size:15px;line-height:1.15;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:7px;box-shadow:0 3px 0 #12261d40;transition:translate .15s,background .15s}
+.pin b{font-weight:500;opacity:.7}.pin:hover{background:var(--peel);translate:-50% calc(-50% - 3px)}
+.index{display:none}
+/* search */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent);padding-block:12px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 220px 230px auto;gap:10px}
+.tools>*{min-height:48px;border-radius:24px;border:2px solid var(--ink);background:var(--field);padding:0 18px;width:100%}
+.tools select{appearance:none;padding-inline-end:38px;text-overflow:ellipsis;font-weight:500;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:7px 7px;background-position:right 24px center,right 17px center;background-repeat:no-repeat}
+.tools select.on,#fav[aria-pressed=true]{background-color:var(--peel);color:#1c1206}
+.tools option{background:var(--field);color:var(--ink)}
+#q::placeholder{color:inherit;opacity:.7}
+#fav{font-weight:600}#fav:hover{background:color-mix(in srgb,var(--peel) 35%,var(--field))}#fav[aria-pressed=true]:hover{background:var(--peel)}
+/* materials */
+.mats{background:var(--kelp);color:#f1f7ee;padding-block:clamp(32px,4vw,60px)}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.015em;margin:0}
+.mats p{margin:8px 0 24px;max-width:60ch;color:#c9dccf}
+#mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}
+#mats button{padding:0;text-align:start;line-height:1.25;font-weight:600;display:flex;flex-direction:column}
+#mats i{display:block;height:clamp(84px,10vw,132px);border-radius:6px;margin-bottom:8px;transition:scale .15s}
+#mats button:hover i{scale:1.03}#mats small{font-size:15px;font-weight:400;color:#b4cbbc}
+#mats button[aria-pressed=true] i{outline:4px solid var(--peel);outline-offset:3px}
+/* entries */
+.stat{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;min-height:64px}
+.stat button{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.sec{padding-block:clamp(32px,4.5vw,68px);background:var(--sb);color:var(--si,var(--ink))}
+.sec header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center;margin-bottom:clamp(20px,2.5vw,36px)}
+.sec header svg{width:clamp(84px,11vw,140px);aspect-ratio:1;border-radius:50%;background:var(--sky2)}
+.sec header p{margin:8px 0 0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:30px 40px}
+article{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:0 16px;align-items:start}
+article>.sw{height:108px;border-radius:5px;box-shadow:0 3px 0 #0003}
+article.hit{animation:hit 2.4s}
+.sec[style*="--si"] article>.sw{box-shadow:0 0 0 2px #ffffff40}
+@keyframes hit{0%,60%{background:var(--mark);box-shadow:0 0 0 12px var(--mark)}}
+h3{font-size:20px;line-height:1.2;font-weight:700;margin:0 0 5px}
+h3 a{color:inherit;font-weight:500;opacity:.7;text-decoration:none;margin-inline-end:3px}h3 a:hover{text-decoration:underline}
+article p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}
+.meta>*{padding:0;min-height:36px;display:flex;align-items:center;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}.meta>:hover{text-decoration-color:currentColor}
+mark{background:var(--mark);color:light-dark(#12261d,#fff);border-radius:2px}
+.save{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-top:-10px}
+.save:hover{background:color-mix(in srgb,currentColor 14%,transparent)}.save svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save[aria-pressed=true] svg{fill:var(--peel);stroke:light-dark(#7a3208,var(--peel))}
+#none{padding-block:24px 72px;font-size:19px;max-width:46ch;margin:0}
+/* about */
+footer{background:var(--kelp);color:#f1f7ee;padding-block:clamp(36px,5vw,72px) 28px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:22px}
+.cols h3{margin-bottom:8px}.cols p{margin:0;color:#c9dccf}
+.end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:36px;border-top:1px solid #ffffff2e;padding-top:14px}
+.end a{color:inherit;min-height:44px;display:flex;align-items:center;margin-inline-start:auto}
+@media(max-width:1200px){.pin{display:none}
+.index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 10px;padding-block:20px 24px}.hero{background:linear-gradient(var(--sky) 60%,var(--bg) 60%)}
+.index a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;text-align:center}.index svg{display:block;width:min(100%,96px);aspect-ratio:1;border-radius:50%;margin:0 auto 6px;background:var(--sky2)}}
+@media(max-width:940px){
+.pic{width:170%;margin-inline-start:-35%}
+.index{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lead{grid-template-columns:1fr;gap:12px}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:1/-1}.tools>*{padding-inline:14px}html{scroll-padding-top:140px}}
+@media(max-width:640px){.pic{width:250%;margin-inline-start:-76%}nav{gap:0 16px}.logo{width:100%}.index{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}#mats button{font-size:15px}.cols{grid-template-columns:1fr}
+article{grid-template-columns:58px minmax(0,1fr) 44px;gap:0 12px}article>.sw{height:88px}.sec header{gap:4px 16px}.tools select{padding-inline:12px 26px;background-position:right 15px center,right 8px center}.end a{margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style></head><body>
+<div class="hero" id="top"><div class="in"><nav aria-label="Main"><a class="logo" href="#top">Eco-conscious design</a><a href="#materials">Materials</a><a href="#list">All entries</a><a href="#about">About</a></nav>
+<div class="lead"><h1>197 eco-conscious design solutions</h1><div><p>Chairs grown from mushroom roots, straw-bale walls, seaweed packaging, gravity batteries. Pick a part of the house to start.</p><button class="btn" id="rnd">Show me one at random</button></div></div></div>
+<div class="stage"><div class="pic"><svg class="scene" viewBox="0 0 1440 520" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<linearGradient id="room" x2="1" y2="1"><stop stop-color="var(--room)"/><stop offset="1" stop-color="var(--room2)"/></linearGradient>
+<clipPath id="soil"><path d="M0 428Q360 412 720 420T1440 424V520H0z"/></clipPath>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v520H0z"/>
+<circle cx="250" cy="120" r="92" fill="var(--sun)" opacity=".35"/><circle cx="250" cy="120" r="62" fill="var(--sun)"/>
+<path fill="var(--h1)" d="M0 300C140 230 260 250 400 290S700 210 900 250s240-70 540 0v200H0z"/>
+<path fill="var(--h2)" d="M0 350C180 290 330 330 520 350s360-80 560-40 240 10 360-20v170H0z"/>
+<path fill="var(--h3)" d="M0 392C240 352 420 392 720 392s460-46 720-16v80H0z"/>
+<g class="far"><path fill="#fff" d="M1196 392l5-232h6l5 232z"/><path fill="#c3d2d6" d="M1204 160h3l5 232h-8z"/>
+<circle cx="1204" cy="160" r="8" fill="#e8eef0"/></g>
+<!-- tree -->
+<g><path fill="#6b4426" d="M96 424q10-90 0-170h20q-4 90 12 170z"/><path fill="#4c2e18" d="M110 254h6q-4 90 12 170h-12q-8-90-6-170z"/>
+<g fill="var(--leaf)"><circle cx="106" cy="208" r="70"/><circle cx="54" cy="252" r="46"/><circle cx="158" cy="250" r="50"/></g>
+<path fill="var(--leaf2)" d="M170 180a70 70 0 0 1-60 98q-30 2-50-12a46 46 0 0 1-50 18a46 46 0 0 0 78 6q40 18 70-10a50 50 0 0 0 46-56q-10-30-34-44z"/></g>
+<!-- ground -->
+<path fill="var(--grass)" d="M0 414Q360 396 720 406T1440 410V450H0z"/>
+<g clip-path="url(#soil)"><path fill="#b5674a" d="M0 400h1440v120H0z"/><path fill="url(#pearth)" d="M0 400h1440v120H0z"/><path fill="#3c160b" opacity=".28" d="M0 474q360-22 720-6t720-8v60H0z"/>
+<g fill="none" stroke="#5a2b1a" stroke-width="5" stroke-linecap="round"><path d="M112 420q-6 40-46 62M112 420q4 50 40 78M112 424v70"/></g></g>
+<path fill="var(--shade)" d="M940 410h190l-60 12H700z"/>
+<!-- clothesline -->
+<g><path fill="#8d5c33" d="M262 232h12v184h-12z"/><path fill="none" stroke="var(--rope)" stroke-width="3" d="M268 246Q380 276 506 246"/>
+<path fill="#4a6795" d="M292 252l24 3q10 8 20 0l22 3 14 28-16 9-6-10v66h-54v-68l-8 10-16-12z"/><path fill="url(#ptextiles)" d="M292 252l24 3q10 8 20 0l22 3 14 28-16 9-6-10v66h-54v-68l-8 10-16-12z"/><path fill="#0b1c3a" opacity=".25" d="M336 262q12 40 0 89h14v-66l6 10 16-9-14-28z"/>
+<path fill="#ff8a3d" d="M388 262h50l8 104h-22l-10-66-10 66h-22z"/><path fill="#d9601a" d="M420 262h18l8 104h-22l-8-50z"/>
+<path fill="#f4efe2" d="M452 258h32v74h-32z"/><path fill="#e8452c" d="M452 270h32v8h-32zM452 312h32v8h-32z"/>
+<g fill="#c8b05a"><path d="M314 246h5v16h-5zM334 248h5v16h-5zM396 252h5v16h-5zM428 251h5v16h-5zM456 248h5v16h-5zM476 245h5v16h-5z"/></g></g>
+<!-- house -->
+<g><path fill="#8d5c33" d="M846 40h34v70h-34z"/><path fill="#5e3a1d" d="M866 40h14v70h-14z"/>
+<path fill="url(#room)" d="M506 214h428v196H506z"/>
+<path fill="#fff" opacity=".16" d="M506 214h210l-90 196H506z"/>
+<path fill="var(--night)" d="M700 246h92v80h-92z"/><path fill="var(--h2)" d="M700 306q40-24 92-6v26h-92z"/><path fill="none" stroke="#8d5c33" stroke-width="7" d="M700 246h92v80h-92zM746 246v80"/>
+<path fill="#b98352" d="M506 396h428v16H506z"/><path fill="url(#pwood)" d="M506 396h428v16H506z"/>
+<!-- pendant lamp --><path stroke="#2b2d30" stroke-width="2.5" d="M836 214v46"/><path fill="#e9dfcb" d="M806 286q4-28 30-28t30 28z"/><path fill="url(#pmycelium)" d="M806 286q4-28 30-28t30 28z"/><path fill="#ffe9a8" opacity=".5" d="M808 286h56l34 110H774z"/>
+<!-- chair --><g><path fill="none" stroke="#7a4a27" stroke-width="7" stroke-linecap="round" d="M576 344l-14 50M650 344l14 50M590 344l-4 50M636 344l6 50"/><path fill="#c4915a" d="M560 262q30-16 60 0q8 40 2 74h-54q-12-40-8-74z"/><path fill="url(#pcork)" d="M560 262q30-16 60 0q8 40 2 74h-54q-12-40-8-74z"/><path fill="#4d2b10" opacity=".28" d="M600 256q12 0 20 6q8 40 2 74h-18q10-40-4-80z"/><path fill="#c4915a" d="M562 328h92q12 0 10 12t-14 12h-80q-14 0-14-12t6-12z"/><path fill="url(#pcork)" d="M562 328h92q12 0 10 12t-14 12h-80q-14 0-14-12t6-12z"/><path fill="#4d2b10" opacity=".3" d="M556 342h108q-2 10-14 10h-80q-14 0-14-10z"/></g>
+<!-- table --><g><path fill="#7a4a27" d="M784 346h8l-10 50h-8zM888 346h-8l10 50h8z"/><path fill="#d3bd6a" d="M766 336h142v11H766z"/><path fill="url(#pbamboo)" d="M766 336h142v11H766z"/>
+<path fill="#1f7a68" d="M792 336v-38q0-8 6-10v-12h12v12q6 2 6 10v38z"/><path fill="#0e4f43" d="M806 276h4v12q6 2 6 10v38h-10z"/><path fill="#dfe6e8" d="M797 268h14v10h-14z"/>
+<path fill="#a9d8cf" d="M838 310h46q-2 26-23 26t-23-26z"/><path fill="url(#pglass)" d="M838 310h46q-2 26-23 26t-23-26z"/><circle cx="852" cy="304" r="9" fill="#e8452c"/><circle cx="868" cy="303" r="10" fill="#f7c630"/></g>
+<!-- frame --><path fill="#b98352" d="M494 214h18v198h-18zM928 214h18v198h-18z"/><path fill="url(#pwood)" d="M494 214h18v198h-18zM928 214h18v198h-18z"/><path fill="#3f2109" opacity=".35" d="M938 214h8v198h-8zM506 214h6v198h-6z"/><path fill="#3f2109" opacity=".22" d="M506 214h428v14H506z"/>
+<!-- roof --><path fill="#a34b30" d="M466 220l64-134h380l64 134z"/><path fill="url(#pshingle)" d="M466 220l64-134h380l64 134z"/><path fill="#3a0f05" opacity=".28" d="M846 86h64l64 134h-68z"/><path fill="#5e2413" d="M464 216h512v11H464z"/>
+<path fill="#22408c" d="M574 108h262l24 86H550z"/><path fill="url(#penergy)" d="M574 108h262l24 86H550z"/><path fill="#fff" opacity=".2" d="M620 108h70l-50 86h-76z"/><path fill="none" stroke="#dfe6ea" stroke-width="4" d="M574 108h262l24 86H550zM562 151h286"/></g>
+<!-- parcels --><g><path fill="#d0aa72" d="M978 340h84v72h-84z"/><path fill="url(#ppaper)" d="M978 340h84v72h-84z"/><path fill="#8c6838" d="M1062 340l18-12v72l-18 12z"/><path fill="#e8cd9d" d="M978 340l18-12h84l-18 12z"/><path fill="#1f7a68" d="M1012 340h16v72h-16z"/>
+<path fill="#e9dfcb" d="M992 288h56v42h-56z"/><path fill="url(#pmycelium)" d="M992 288h56v42h-56z"/><path fill="#b8a887" d="M1048 288l12-8v42l-12 8z"/><path fill="#fbf5e6" d="M992 288l12-8h56l-12 8z"/>
+<path fill="#cfeee7" opacity=".85" d="M1090 372q0-8 8-8h20q8 0 8 8v40h-36z"/><path fill="#7f9a45" d="M1090 386h36v26h-36z"/><path fill="#4b4d50" d="M1094 356h28v9h-28z"/></g>
+<!-- cargo bike --><g><path fill="var(--shade)" d="M1160 412h220l30 8h-240z"/>
+<g fill="none" stroke="#20262a" stroke-width="7"><circle cx="1180" cy="386" r="27"/><circle cx="1362" cy="380" r="33"/></g><g stroke="#9fb0b6" stroke-width="1.6"><path d="M1180 361v50M1155 386h50M1162 368l36 36M1198 368l-36 36M1362 349v62M1331 380h62M1340 358l44 44M1384 358l-44 44"/></g>
+<path fill="none" stroke="#e8452c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M1180 386l24-14h80l22 6M1306 378l-10-58M1306 378h56l-54-40M1284 372l-14-74"/>
+<path fill="none" stroke="#20262a" stroke-width="6" stroke-linecap="round" d="M1270 298l-22-6M1296 320l-3-12"/><path fill="#7a4a27" d="M1276 300h38q4 8-6 9h-22z"/><circle cx="1306" cy="380" r="11" fill="#20262a"/>
+<path fill="#b98352" d="M1168 306h92l-10 60h-74z"/><path fill="url(#pwood)" d="M1168 306h92l-10 60h-74z"/><path fill="#3f2109" opacity=".3" d="M1238 306h22l-10 60h-18z"/>
+<g fill="var(--leaf)"><path d="M1184 306q-14-24-2-36q14 14 10 36zM1204 306q-6-34 8-44q12 18 2 44zM1226 306q0-26 18-32q4 20-8 32z"/></g></g>
+<path fill="var(--grass2)" d="M0 424q12-16 16-2q8-22 14 0q10-14 12 2zM700 420q8-16 12 0q8-20 14 0zM1386 422q8-18 14 0q10-22 16 0q8-12 10 2z"/>
+</svg><svg class="spin" viewBox="-115 -115 230 230" aria-hidden="true"><path fill="#fff" d="M0 0q-9-44 0-112q9 68 0 112zM0 0q43 14 97 56q-63-27-97-56zM0 0q-34 30-97 56q54-43 97-56z"/><circle r="8" fill="#dfe8ea"/></svg></div><div id="pins"></div></div><div class="index in" id="index"></div></div>
+<div class="bar"><div class="in tools"><input id="q" type="search" placeholder="Search names, materials, ideas" aria-label="Search the list" autocomplete="off"><select id="fs" aria-label="Section"></select><select id="fm" aria-label="Material"></select><button id="fav" aria-pressed="false">Saved: 0</button></div></div>
+<section class="mats" id="materials"><div class="in"><h2>Start from a material</h2><p>Every entry is filed under its main material. Those that are more method than matter sit under systems and methods.</p><div id="mats" role="group" aria-label="Filter by material"></div></div></section>
+<main><div class="in stat"><span id="n" role="status"></span><button id="clr" hidden>Clear filters</button><button id="cp" hidden>Copy shortlist</button><span id="msg" role="status"></span></div>
+<div id="list"></div><p class="in" id="none" hidden></p></main>
+<footer id="about"><div class="in"><h2>About this list</h2><div class="cols">
+<div><h3>What it covers</h3><p>197 products, materials, buildings and methods across seven fields. Some are on sale, some are discontinued and some are still research.</p></div>
+<div><h3>How far it has been checked</h3><p>Nine entries were researched and rewritten in December 2026, and each links to its source. Companies change products often, so confirm details before you specify or buy.</p></div>
+<div><h3>Your shortlist</h3><p>Use the bookmark on any entry to save it. Open Saved in the search bar to see your picks and copy them as text.</p></div></div>
+<div class="end"><span>Eco-conscious design solutions</span><a href="#top">Back to top</a></div></div></footer>
+<script type="application/json" id="data">
+[{"name":"Furniture & Interior Design","entries":[{"n":1,"material":"plastics","title":"The 3D-printed ECHO Chair by ZHA for Nagami","text":"By 3D-printing with recycled plastics, Nagami has created a new ecosystem for architecture and design, recovering what others have left behind, transforming waste into design, ready for a new life."},
+{"n":2,"material":"plastics","title":"Emeco 111 Navy Chair","text":"Molded from at least 111 recycled Coca-Cola bottles blended with glass fiber and pigment, this chair diverts plastic from landfills."},
+{"n":3,"material":"plastics","title":"Pentatonic AirTool Chair","text":"Built from recycled bottles, cans, and other consumer waste, demonstrating closed-loop manufacturing where every component can be recycled again."},
+{"n":4,"material":"mycelium","title":"Ecovative Mycelium Furniture","text":"Unveiled with bioMASON in 2016, these stools and table legs were grown by letting mushroom roots bind woodchips or hemp fibers, then paired with biocement tabletops.","source":"https://www.popsci.com/furniture-made-from-mushrooms-could-be-in-your-future/"},
+{"n":5,"material":"plastics","title":"Humanscale Smart Ocean Chair","text":"Made with recycled fishing nets collected through Bureo's Net Positiva program in Chilean coastal communities, preventing ghost gear from polluting marine ecosystems."},
+{"n":6,"material":"plastics","title":"IKEA ODGER Chair","text":"Injection-molded from a composite of wood fiber and recycled polypropylene, reducing reliance on virgin plastic."},
+{"n":7,"material":"paper","title":"Folditure Cardboard Seating","text":"Precision-cut from post-consumer recycled cardboard, these chairs fold completely flat for shipping efficiency and can be recycled curbside."},
+{"n":8,"material":"paper","title":"Molo Honeycomb Paper Furniture","text":"Expandable seating, walls, and tables built from 100% recycled paper in a honeycomb geometry that provides surprising structural strength."},
+{"n":9,"material":"paper","title":"Vij5 NewspaperWood Collection","text":"Layers of discarded newspapers are rolled and compressed into a wood-like material that can be sawn, sanded, and finished like timber."},
+{"n":10,"material":"rubber","title":"Crea-Re Studio Tire Furniture","text":"Seating and tables constructed from recycled tire rubber, giving non-biodegradable automotive waste a durable second life in interiors."},
+{"n":11,"material":"cork","title":"Jasper Morrison Cork Collection","text":"Furniture carved from renewable cork bark harvested by hand from living trees without felling, regenerating every nine years."},
+{"n":12,"material":"seaweed","title":"Jonas Edvard Seaweed Chair","text":"Textiles and composites made from harvested brown seaweed, creating biodegradable surfaces that return nutrients to soil."},
+{"n":13,"material":"plants","title":"Christien Meindertsma Flax Chair","text":"A monobloc chair molded from bioplastic derived from linseed oil and flax fibers, both byproducts of the linen industry."},
+{"n":14,"material":"wood","title":"Urban Wood Goods Reclaimed Tables","text":"Dining and conference tables built from deconstructed Chicago buildings, preserving the embodied carbon of existing timber."},
+{"n":15,"material":"plastics","title":"Bureo Minnow Skateboards","text":"Recycled fishing nets collected through Chilean coastal community programs are shredded and injection-molded into complete cruiser skateboard decks."},
+{"n":16,"material":"wood","title":"Deckstool Skateboard Furniture","text":"Chairs and tables built from broken skateboard decks, celebrating the colorful ply layers while diverting laminated maple from waste."},
+{"n":17,"material":"textiles","title":"Fluff Stacks Denim Furniture","text":"Designer Lenny Stöpp and G-Star RAW pulp discarded denim, mix it with a cornstarch-and-water binder, and mold it into stackable blocks that become stools and lamps.","source":"https://www.stirworld.com/stirpad/news/stir-news/salvaged-denim-reimagined-as-the-raw-material-for-functional-furniture/","formerId":"recycled-denim-insulation-ottomans"},
+{"n":18,"material":"glass","title":"Bio-resin Terrazzo Tables","text":"Reclaimed wood bases support tabletops made from bio-based epoxy resin mixed with crushed recycled glass and stone offcuts."},
+{"n":19,"material":"plants","title":"Jute Fiber Lounge Chairs","text":"Natural jute plant fibers are woven into biocomposites that replace fiberglass and formaldehyde-based resins in furniture frames."},
+{"n":20,"material":"plastics","title":"Recycled PET Felt Acoustic Panels","text":"Thousands of post-consumer plastic bottles are shredded and needle-punched into dense felt panels that absorb sound in open offices."},
+{"n":21,"material":"plants","title":"Coffee Ground Surfaces","text":"Spent coffee grounds from cafés are bound in bio-resin to create dark, aromatic tabletops and countertops with a distinctive texture."},
+{"n":22,"material":"glass","title":"Eggshell Ceramic Glazes","text":"Discarded eggshells from industrial kitchens are calcined and milled into calcium carbonate for furniture-grade ceramic finishes."},
+{"n":23,"material":"plants","title":"Piñatex Upholstery Collection","text":"Pineapple leaf fiber, an agricultural byproduct of harvest, is processed into a leather-like textile for furniture and automotive seating."},
+{"n":24,"material":"plants","title":"Orange Peel Leather Seating","text":"Citrus juice industry byproducts are transformed into a flexible, biodegradable leather alternative through polymerization of peel oils."},
+{"n":25,"material":"earth","title":"Reclaimed Marble Terrazzo Furniture","text":"Discarded marble and stone offcuts from quarries are crushed and cast in cementitious bases for side tables and consoles."},
+{"n":26,"material":"textiles","title":"Medley Wool-Filled Upholstery","text":"Sheep’s wool wraps the seat cushions and fills the back pillows, a renewable fiber that breathes, manages moisture, and is naturally fire-resistant.","source":"https://medleyhome.com/blogs/gather/a-fluff-above-the-rest-all-about-wool","formerId":"wool-insulation-ottomans"},
+{"n":27,"material":"energy","title":"Solar-Powered LED Outdoor Furniture","text":"Benches and tables with integrated photovoltaic panels and battery storage, illuminating public spaces off-grid."},
+{"n":28,"material":"bamboo","title":"Bamboo Plywood Modular Shelving","text":"Rapidly renewable Moso bamboo, maturing in five years, is laminated into strong plywood for flat-pack shelving systems."},
+{"n":29,"material":"metal","title":"Reclaimed Steel Industrial Stools","text":"Structural steel salvaged from demolished factories is cut, welded, and powder-coated into durable seating with visible patina."},
+{"n":30,"material":"glass","title":"Recycled Glass Terrazzo Coffee Tables","text":"Crushed post-consumer glass bottles in various colors are cast in concrete or bio-resin for vibrant, durable surfaces."},
+{"n":31,"material":"wood","title":"Salvaged Ship Wood Benches","text":"Timber from decommissioned fishing vessels and cargo ships, dense with age and salt, is repurposed into heavy-duty outdoor benches."},
+{"n":32,"material":"plastics","title":"Recycled CD Polycarbonate Chairs","text":"Obsolete compact discs and DVDs are shredded and injection-molded into translucent, impact-resistant seating shells."},
+{"n":33,"material":"wood","title":"Wine Barrel Oak Furniture","text":"Retired French and American oak wine barrels are disassembled and reconstructed into cabinets, tables, and bar islands."},
+{"n":34,"material":"rubber","title":"Bicycle Tube Woven Seating","text":"Discarded inner tubes from bike shops are woven into flexible, weather-resistant surfaces for chairs and outdoor lounges."},
+{"n":35,"material":"plants","title":"Flax Fiber Biocomposite Chairs","text":"Automotive-grade flax fiber mats, bound in bio-resin, create lightweight, rigid furniture shells with a warm natural aesthetic."},
+{"n":36,"material":"plants","title":"Yasmin Bawa Hempcrete Furniture","text":"The Berlin designer sculpts hemp hurds and lime into furniture and objects finished in plaster, with internal structures supporting the larger pieces.","source":"https://lampoonmagazine.com/yasmin-bawa-hempcrate/","formerId":"hempcrete-furniture-blocks"},
+{"n":37,"material":"plants","title":"Pine Needle Biocomposite Surfaces","text":"Fallen pine needles are collected, cleaned, and bound in natural resin to create aromatic, textured tabletops and panels."},
+{"n":38,"material":"metal","title":"Recycled Brass and Bronze Fixtures","text":"Hardware, lighting, and decorative elements cast from post-consumer metal scrap, reducing mining demand."},
+{"n":39,"material":"wood","title":"Emerald Ash Borer Salvage Furniture","text":"Dead-standing ash trees, killed by invasive beetles but structurally sound, are milled before decay into beautiful lumber."},
+{"n":40,"material":"wood","title":"Upcycled Pallet Modular Systems","text":"Standardized Euro pallets are reclaimed, sanded, and combined into configurable shelving, bed frames, and seating platforms."}]},
+{"name":"Architecture & Building","entries":[{"n":41,"material":"bamboo","title":"Vo Trong Nghia Bamboo Structures","text":"Engineered bamboo culms, treated against pests, are assembled into soaring arches and gridshells replacing steel and concrete."},
+{"n":42,"material":"wood","title":"Cross-Laminated Timber Towers","text":"Layers of lumber are glued perpendicular to create massive timber panels that sequester carbon while supporting high-rise construction."},
+{"n":43,"material":"earth","title":"Rammed Earth Construction","text":"Local subsoil mixed with stabilizer is compacted in formwork to create thick, thermally massive walls with minimal processing energy."},
+{"n":44,"material":"plants","title":"Straw Bale Insulated Homes","text":"Agricultural waste bales are stacked and plastered to create super-insulated walls with an R-value exceeding conventional framing."},
+{"n":45,"material":"metal","title":"Shipping Container Adaptive Reuse","text":"Retired ISO cargo containers are cut, stacked, and insulated into housing, offices, and clinics without virgin structural materials."},
+{"n":46,"material":"earth","title":"Earthship Biotecture","text":"Discarded tires rammed with earth create thermal mass walls; aluminum cans and glass bottles fill non-structural cavities in off-grid homes."},
+{"n":47,"material":"plants","title":"Extensive Green Roof Systems","text":"Thin, lightweight soil profiles support sedum and grasses, reducing urban heat island effect and stormwater runoff."},
+{"n":48,"material":"systems","title":"Passive House Standard","text":"Ultra-tight envelopes with heat-recovery ventilation reduce heating and cooling demand by 75-90% compared to conventional buildings."},
+{"n":49,"material":"plants","title":"Hempcrete Wall Systems","text":"Hemp hurds mixed with hydraulic lime create carbon-sequestering, breathable walls that continue to absorb CO2 as they cure."},
+{"n":50,"material":"mycelium","title":"Mycelium Insulation Panels","text":"Agricultural waste is inoculated with fungi and grown into rigid insulation boards that are fire-resistant and fully compostable."},
+{"n":51,"material":"earth","title":"Recycled Brick Facades","text":"Bricks salvaged from demolished Victorian and industrial buildings are cleaned and re-laid, preserving embodied energy and historic texture."},
+{"n":52,"material":"energy","title":"Tesla Solar Roof Tiles","text":"Photovoltaic cells are integrated into tempered glass roofing tiles, generating energy while functioning as a primary weather barrier."},
+{"n":53,"material":"systems","title":"Rainwater Harvesting Cisterns","text":"Architecturally integrated collection tanks store roof runoff for irrigation and toilet flushing, reducing municipal water demand."},
+{"n":54,"material":"systems","title":"Greywater Recycling Systems","text":"Sink and shower water is filtered and treated on-site for reuse in toilets and landscaping, halving freshwater consumption."},
+{"n":55,"material":"earth","title":"Cob Building","text":"A mixture of clay subsoil, sand, and straw is hand-sculpted into sculptural, low-cost walls with near-zero embodied carbon."},
+{"n":56,"material":"earth","title":"Aircrete Block Construction","text":"Aerated concrete containing trapped air bubbles uses less Portland cement while providing excellent thermal and acoustic insulation."},
+{"n":57,"material":"earth","title":"Recycled Concrete Aggregate","text":"Demolition concrete is crushed and graded to replace virgin gravel in new concrete mixes and road base."},
+{"n":58,"material":"wood","title":"Salvaged Timber Framing","text":"Structural beams and columns reclaimed from demolished warehouses are re-graded and re-installed in new commercial buildings."},
+{"n":59,"material":"cork","title":"Cork External Cladding","text":"Sheets of natural cork bark are mounted as rainscreen facades, providing insulation, acoustic dampening, and renewable weather protection."},
+{"n":60,"material":"seaweed","title":"Algae Bioreactor Facades","text":"Transparent tubes of microalgae are integrated into curtain walls, producing biomass while shading interiors from solar gain."},
+{"n":61,"material":"wood","title":"Transparent Wood Windows","text":"Lignin is bleached or removed from thin wood and the cells are filled with polymer to make a clear sheet. Still mostly at the research stage, one version conducts heat about five times less than glass.","source":"https://www.popsci.com/technology/transparent-wood/"},
+{"n":62,"material":"glass","title":"Recycled Glass Block Walls","text":"Crushed post-consumer glass is sintered into masonry units that transmit light while providing structural and thermal mass."},
+{"n":63,"material":"earth","title":"Ferrock Cement Alternative","text":"Iron-rich silica from steel dust reacts with CO2 during curing, creating a concrete-like material that is carbon-negative."},
+{"n":64,"material":"earth","title":"Fly Ash Concrete","text":"Coal combustion byproduct replaces up to 50% of Portland cement, diverting industrial waste while improving concrete workability."},
+{"n":65,"material":"earth","title":"Geopolymer Concrete","text":"Alkali-activated industrial waste binders like slag and fly ash eliminate Portland cement entirely, reducing emissions by 80%."},
+{"n":66,"material":"systems","title":"Modular Prefab Construction","text":"Factory-built volumetric modules reduce site waste by 70% through precision cutting and controlled material storage."},
+{"n":67,"material":"earth","title":"3D-Printed Concrete Homes","text":"Additive manufacturing extrudes concrete only where structurally needed, reducing material use by 30-60% versus cast-in-place."},
+{"n":68,"material":"systems","title":"Industrial Adaptive Reuse","text":"Former factories, mills, and warehouses are converted into lofts and offices, preserving embodied carbon and historic fabric."},
+{"n":69,"material":"systems","title":"Design for Disassembly","text":"Bolted and dry connections replace adhesives and welds, allowing future deconstruction and 100% material recovery."},
+{"n":70,"material":"plants","title":"Bio-based Polyurethane Insulation","text":"Plant-oil derived polyols replace petroleum feedstocks in spray foam and rigid board insulation."},
+{"n":71,"material":"textiles","title":"Sheep Wool Batt Insulation","text":"Natural wool fibers are formed into batts without synthetic binders, providing moisture-regulating, fire-resistant thermal barriers."},
+{"n":72,"material":"textiles","title":"Recycled Denim Wall Insulation","text":"Post-consumer jeans are shredded and treated into loose-fill or batt insulation for residential wall cavities."},
+{"n":73,"material":"systems","title":"Phase Change Material Walls","text":"Wax or salt hydrate panels embedded in drywall absorb daytime heat and release it at night, reducing HVAC cycling."},
+{"n":74,"material":"systems","title":"Windcatcher Natural Ventilation Towers","text":"Traditional Persian architectural elements use pressure differentials to draw cool air through buildings without electricity."},
+{"n":75,"material":"systems","title":"Solar Chimney Passive Cooling","text":"A black-painted shaft heats air, causing it to rise and draw cooler air through occupied spaces via stack effect."},
+{"n":76,"material":"earth","title":"Earth-Sheltered Architecture","text":"Buildings are set into hillsides or covered with soil, leveraging stable ground temperatures to reduce heating and cooling loads."},
+{"n":77,"material":"systems","title":"Living Building Challenge Certification","text":"A rigorous standard requiring buildings to generate more energy than used, treat all water on-site, and use only non-toxic materials."},
+{"n":78,"material":"systems","title":"Cradle to Cradle Certified Buildings","text":"Materials are assessed for circularity, ensuring every component is either biodegradable or technically recyclable."},
+{"n":79,"material":"systems","title":"Net-Zero Energy Building Design","text":"High-performance envelopes combined with renewable generation result in structures that produce as much energy as consumed annually."},
+{"n":80,"material":"plants","title":"Biophilic Interior Design","text":"Integration of living plants, natural light, and organic forms improves occupant wellbeing while reducing artificial HVAC and lighting demand."}]},
+{"name":"Packaging","entries":[{"n":81,"material":"mycelium","title":"Ecovative Mushroom Packaging","text":"Mycelium is grown around agricultural waste in custom molds to create protective packaging that composts in 45 days."},
+{"n":82,"material":"seaweed","title":"Notpla Seaweed Packaging","text":"Edible and biodegradable films and sachets made from brown seaweed replace single-use plastics for food and liquids."},
+{"n":83,"material":"seaweed","title":"Loliware Seaweed Straws","text":"Loliware pioneered seaweed-based edible cups and now supplies compostable seaweed straws and resin to businesses."},
+{"n":84,"material":"plants","title":"Cornstarch Packing Peanuts","text":"Water-soluble and biodegradable loose fill made from fermented cornstarch replaces expanded polystyrene."},
+{"n":85,"material":"paper","title":"Recycled Cardboard Cushioning","text":"Die-cut and folded post-consumer cardboard creates geometric cushioning that replaces plastic bubble wrap."},
+{"n":86,"material":"paper","title":"Paper Bubble Wrap","text":"Embossed kraft paper provides protective padding without plastic, fully recyclable in standard paper streams."},
+{"n":87,"material":"paper","title":"Seed-Embedded Plantable Paper","text":"Packaging paper embedded with wildflower seeds can be planted after unboxing, growing into pollinator habitat."},
+{"n":88,"material":"plants","title":"Wheat Straw Molded Pulp","text":"Agricultural residue from grain harvest is pressed into protective trays and clamshells for electronics and food."},
+{"n":89,"material":"paper","title":"Biodegradable Paper Tape","text":"Gummed kraft paper tape activates with water, providing strong sealing without plastic film or synthetic adhesives."},
+{"n":90,"material":"metal","title":"Loop Reusable Packaging System","text":"Durable stainless steel and glass containers are returned, washed, and refilled through a circular logistics network."},
+{"n":91,"material":"glass","title":"Returnable Glass Bottle Systems","text":"Standardized beverage bottles are collected, steam-washed, and refilled up to 50 times before recycling."},
+{"n":92,"material":"systems","title":"Refill Station Infrastructure","text":"Bulk dispensers for cleaning products, grains, and personal care eliminate single-use packaging through bring-your-own-container models."},
+{"n":93,"material":"systems","title":"Concentrate and Refill Pouches","text":"Small, lightweight pouches of product concentrate are diluted in reusable bottles at home, reducing shipping weight and plastic."},
+{"n":94,"material":"systems","title":"Compressed Product Design","text":"Water is removed from products like shampoo and soap, shrinking packaging volume and eliminating plastic bottles."},
+{"n":95,"material":"systems","title":"Naked Packaging Strategies","text":"Products like solid bars and durable goods are sold with zero wrapper, relying on the product surface for protection."},
+{"n":96,"material":"plastics","title":"Ocean Plastic Packaging","text":"Post-consumer plastic recovered from marine environments and coastal communities is processed into bottles and tubes."},
+{"n":97,"material":"bamboo","title":"Bamboo Fiber Molded Trays","text":"Rapidly renewable bamboo pulp is thermoformed into food service trays and electronics packaging."},
+{"n":98,"material":"plants","title":"Bagasse Food Containers","text":"Fibrous residue remaining after sugarcane juice extraction is pressed into compostable takeout boxes and plates."},
+{"n":99,"material":"plants","title":"Palm Leaf Disposable Plates","text":"Fallen areca palm leaves are washed, sun-dried, and pressed into rigid, naturally antimicrobial servingware."},
+{"n":100,"material":"paper","title":"Cellulose Film Packaging","text":"Transparent films derived from wood pulp replace petroleum-based plastic wrap and are biodegradable in home compost."},
+{"n":101,"material":"plants","title":"Edible Cutlery Made from Grains","text":"Spoons and forks are baked from wheat, rice, or sorghum dough, meant to be eaten or composted after use."},
+{"n":102,"material":"plants","title":"Upcycled Agricultural Waste Boxes","text":"Husks, stalks, and shells from farming are pulped and molded into corrugated shipping containers."},
+{"n":103,"material":"plastics","title":"Reusable Silicone Food Storage Bags","text":"Platinum-grade silicone pouches, such as Stasher bags, replace disposable zip-top bags and can be washed, boiled, and frozen thousands of times."},
+{"n":104,"material":"textiles","title":"Beeswax Food Wraps","text":"Cotton fabric infused with beeswax, tree resin, and jojoba oil, as in Bee's Wrap, creates a washable, reusable alternative to plastic cling film for cheese, bread, and produce."},
+{"n":105,"material":"mycelium","title":"Mushroom Leather Packaging Wraps","text":"Mycelium-grown sheets are used as protective wrapping for luxury goods, composting after unboxing."},
+{"n":106,"material":"plastics","title":"Shellworks Vivomer Bioplastic","text":"Microbes ferment used cooking oil and other waste feedstocks into PHA, a plastic-like biopolymer molded into bottles, jars, and droppers that replaces fossil-fuel plastic in beauty and wellness packaging and is designed to biodegrade after disposal."}]},
+{"name":"Fashion & Textiles","entries":[{"n":107,"material":"plastics","title":"Patagonia Recycled Polyester Fleece","text":"Post-consumer plastic bottles are shredded, melted, and extruded into polyester yarn for warm, durable outdoor garments."},
+{"n":108,"material":"plastics","title":"Econyl Regenerated Nylon","text":"Discarded fishing nets, carpet fluff, and industrial plastic are depolymerized and respun into virgin-quality nylon textile."},
+{"n":109,"material":"textiles","title":"Organic Cotton Apparel","text":"Grown without synthetic pesticides or fertilizers, reducing soil degradation and water contamination in textile supply chains."},
+{"n":110,"material":"textiles","title":"Tencel Lyocell Fabric","text":"Wood pulp from managed forests is dissolved in a closed-loop solvent system, with 99% of chemicals recovered and reused."},
+{"n":111,"material":"plants","title":"Piñatex Pineapple Leather","text":"Agricultural waste from pineapple harvests in the Philippines is processed into a breathable, biodegradable leather alternative."},
+{"n":112,"material":"plants","title":"Desserto Cactus Leather","text":"Nopal cactus, requiring minimal irrigation, is harvested sustainably and processed into a durable textile for accessories."},
+{"n":113,"material":"mycelium","title":"Bolt Threads Mylo Mushroom Leather","text":"Mycelium is grown in vertical farms from sawdust, then tanned into a supple leather substitute in days rather than years. Production has been paused since 2023."},
+{"n":114,"material":"textiles","title":"Nudie Jeans Recycled Cotton","text":"Post-consumer denim is shredded, blended with virgin organic cotton, and respun into new jeans under a lifetime repair guarantee."},
+{"n":115,"material":"textiles","title":"Zero Waste Daniel Deadstock Fashion","text":"Factory leftover fabrics and production offcuts are collaged into unique, made-to-order garments with zero cutting waste."},
+{"n":116,"material":"textiles","title":"Upcycled Vintage Clothing","text":"Existing garments are deconstructed, combined, and transformed into new pieces, extending textile lifespans indefinitely."},
+{"n":117,"material":"textiles","title":"Zero-Waste Pattern Cutting","text":"Garment patterns are interlocked like puzzle pieces on fabric rolls, eliminating the 15% scrap typical of conventional cutting."},
+{"n":118,"material":"textiles","title":"3D Knitted Seamless Garments","text":"Whole garments are knitted in one piece by machines, eliminating cut-and-sew waste and improving fit."},
+{"n":119,"material":"plants","title":"Natural Dyes from Food Waste","text":"Avocado pits, onion skins, and pomegranate rinds are boiled to create rich, non-toxic colorants for natural fibers."},
+{"n":120,"material":"plants","title":"Hemp Fiber Clothing","text":"Industrial hemp requires no pesticides, minimal water, and improves soil health while yielding strong, breathable textile fibers."},
+{"n":121,"material":"plants","title":"Nettle Fiber Textiles","text":"Wild-gathered stinging nettles provide a bast fiber similar to linen, thriving without irrigation or chemical inputs."},
+{"n":122,"material":"textiles","title":"Recycled Wool Outerwear","text":"Post-consumer wool garments are shredded, cleaned, and re-spun into warm blankets and coats, reducing methane from sheep farming."},
+{"n":123,"material":"textiles","title":"Allbirds Natural Material Shoes","text":"Merino wool and eucalyptus tree fiber replace petroleum synthetics in performance footwear with carbon footprint labeling."},
+{"n":124,"material":"rubber","title":"Recycled Rubber Shoe Soles","text":"Ground tire rubber is incorporated into footwear outsoles, giving non-biodegradable automotive waste durable new life."},
+{"n":125,"material":"seaweed","title":"Algae-Based Textile Dyes","text":"Microalgae are cultivated and processed into vibrant pigments, replacing petrochemical dyes that pollute waterways."},
+{"n":126,"material":"plants","title":"Banana Fiber (Abaca) Accessories","text":"Strong leaf fibers from banana plants are woven into durable bags, hats, and mats without felling the fruit-bearing plant."},
+{"n":127,"material":"plastics","title":"Recycled Ocean Plastic Swimwear","text":"Ghost fishing nets and post-consumer bottles are processed into high-performance athletic swimwear."},
+{"n":128,"material":"cork","title":"Cork Fabric Accessories","text":"Thin sheets of natural cork bark are backed with cotton to create a vegan leather for bags, wallets, and belts."},
+{"n":129,"material":"plants","title":"Apple Leather (AppleSkin)","text":"Dried apple pomace from juice production is combined with polyurethane to create a leather-like textile."},
+{"n":130,"material":"plants","title":"Grape Leather (Vegea)","text":"Wine industry marc (skins, stalks, and seeds) is transformed into a textured leather alternative for fashion and interiors."},
+{"n":131,"material":"textiles","title":"Lab-Grown Spider Silk","text":"Engineered microbes ferment sugar into protein fibers with the strength of silk, eliminating silkworm farming and synthetic nylon."}]},
+{"name":"Transportation & Mobility","entries":[{"n":132,"material":"plastics","title":"BMW i3 Recycled Seat Fabric","text":"The Econeer seat covers in the 2026 i3 use an upper fabric based on 100% recycled PET, in a recyclable textile composite made to be separated at end-of-life.","source":"https://www.bmwgroup.com/en/news/general/2026/sustainability-approach-bmw-i3.html","formerId":"tesla-model-3-with-recycled-interiors"},
+{"n":133,"material":"bamboo","title":"Bamboo Bicycle Club Frames","text":"Bamboo culms are treated, bound with hemp fiber, and finished into lightweight, vibration-damping bicycle frames."},
+{"n":134,"material":"metal","title":"ReCycle Aluminum Bike Frames","text":"Frames are extruded from 100% post-consumer recycled aluminum, reducing energy use by 95% versus virgin smelting."},
+{"n":135,"material":"energy","title":"Solar-Powered Electric Ferries","text":"Passenger vessels with extensive photovoltaic roof arrays charge battery banks for zero-emission harbor transit."},
+{"n":136,"material":"energy","title":"Urban Arrow Electric Cargo Bikes","text":"Battery-assisted cargo bicycles replace delivery vans in dense urban centers, eliminating tailpipe emissions and congestion."},
+{"n":137,"material":"plants","title":"BMW Hemp Door Panels","text":"Natural fiber composites of hemp and kenaf replace fiberglass in interior door trim, reducing weight and petrochemical content."},
+{"n":138,"material":"rubber","title":"Michelin Bio-Based Tires","text":"Natural rubber, sunflower oil, and wood-derived resins replace petroleum in high-performance tire compounds."},
+{"n":139,"material":"plastics","title":"Polestar Vegan Vehicle Interiors","text":"Recycled PET, cork, and woven flax replace leather and virgin plastics in premium automotive cabins."},
+{"n":140,"material":"energy","title":"Solar Impulse Aircraft","text":"A solar-electric airplane with a wingspan exceeding a 747, circumnavigating the globe without a drop of fuel."},
+{"n":141,"material":"energy","title":"Toyota Mirai Hydrogen Fuel Cell","text":"Zero-emission electric vehicle powered by hydrogen, emitting only water vapor from the tailpipe."},
+{"n":142,"material":"metal","title":"Audi Recycled Steel Body Parts","text":"Through its MaterialLoop program, Audi uses a proportion of recycled post-consumer steel in car body parts, including the outer roof of the Q6 e-tron.","source":"https://www.audi.com/en/media-releases/circular-economy-audi-secures-strategic-and-cost-efficient-supply-of-recycled-raw-materials-16594","formerId":"audi-recycled-steel-bodies"},
+{"n":143,"material":"cork","title":"Cork Bicycle Accessories","text":"Renewable cork bark is shaped into ergonomic handlebar grips, saddles, and bar tape with natural vibration absorption."},
+{"n":144,"material":"textiles","title":"Upcycled Sailcloth Bags","text":"Retired racing sails and kiteboarding kites are cut and sewn into ultra-durable tote bags and backpacks."},
+{"n":145,"material":"energy","title":"BYD Electric Bus Fleets","text":"Battery-electric transit buses with regenerative braking replace diesel fleets in cities worldwide."},
+{"n":146,"material":"systems","title":"Renault Modular Vehicle Design","text":"Cars are engineered for easy disassembly, with standardized fasteners and material coding for end-of-life recycling."},
+{"n":147,"material":"systems","title":"Car Sharing Network Design","text":"Shared vehicle fleets reduce the number of privately owned cars needed per capita, cutting manufacturing demand."},
+{"n":148,"material":"systems","title":"Citi Bike Sharing Systems","text":"Docked bicycle networks provide last-mile transit, replacing short car trips in congested urban corridors."},
+{"n":149,"material":"systems","title":"Superpedestrian E-Scooters","text":"Durable, repairable electric scooters with swappable batteries are designed for multi-year fleet life rather than disposable use."},
+{"n":150,"material":"systems","title":"Pedestrian-First Woonerf Streets","text":"Dutch shared-street design eliminates curbs, slowing traffic and prioritizing walking and cycling over automobiles."},
+{"n":151,"material":"energy","title":"Electric Cargo Vessels","text":"Battery-powered inland barges and short-sea ships eliminate diesel particulate emissions in port cities."},
+{"n":152,"material":"plastics","title":"Recycled Ocean Plastic Kayaks","text":"Fishing nets and ropes are processed into rotationally molded hulls for recreational paddlecraft."},
+{"n":153,"material":"bamboo","title":"Bamboo Railway Sleepers","text":"Engineered bamboo composite replaces tropical hardwood and creosote-treated pine in track infrastructure."},
+{"n":154,"material":"energy","title":"Solar-Powered Rickshaws","text":"Three-wheeled passenger vehicles with rooftop panels and battery assist replace pedal and fossil-fuel versions."},
+{"n":155,"material":"energy","title":"Modular Electric Motorcycle Batteries","text":"Swappable battery packs extend range without waiting for charging, reducing total batteries manufactured per vehicle."}]},
+{"name":"Product Design","entries":[{"n":156,"material":"systems","title":"Fairphone 4 Modular Smartphone","text":"User-replaceable screens, cameras, and batteries extend device lifespan to 5+ years, reducing e-waste."},
+{"n":157,"material":"systems","title":"Framework Laptop","text":"Every component is labeled, replaceable, and upgradeable by the user, challenging the sealed, disposable laptop paradigm."},
+{"n":158,"material":"energy","title":"Goal Zero Solar Chargers","text":"Portable photovoltaic panels and battery banks charge devices off-grid for camping and emergency preparedness."},
+{"n":159,"material":"energy","title":"Freeplay Hand-Crank Radios and Flashlights","text":"Human-powered clockwork generators and hand-cranked capacitors drive emergency radios and flashlights without disposable batteries."},
+{"n":160,"material":"plants","title":"Pela Biodegradable Phone Cases","text":"Compostable biopolymer derived from flax shive protects devices and breaks down in backyard compost."},
+{"n":161,"material":"plastics","title":"Preserve Recycled Plastic Kitchenware","text":"Post-consumer yogurt cups and takeout containers are processed into durable toothbrushes, plates, and cutlery."},
+{"n":162,"material":"bamboo","title":"Bamboo Toothbrushes","text":"Compostable bamboo handles replace petroleum plastic, with bristles designed for easy separation at end-of-life."},
+{"n":163,"material":"metal","title":"Merkur Safety Razors","text":"All-metal, chrome-plated razors last decades with only recyclable steel blade replacements, eliminating plastic cartridge waste."},
+{"n":164,"material":"systems","title":"Ethique Solid Shampoo Bars","text":"Concentrated hair cleanser in bar form eliminates plastic bottles and reduces shipping weight and water use."},
+{"n":165,"material":"systems","title":"Blueland Refill Cleaning System","text":"Reusable glass bottles are paired with small cleaning tablets, eliminating single-use plastic spray bottles."},
+{"n":166,"material":"plants","title":"BioBag Compostable Liners","text":"Plant starch and vegetable oil-derived bags replace polyethylene for kitchen compost collection."},
+{"n":167,"material":"glass","title":"Pyrex Glass Storage Containers","text":"Durable borosilicate glass lasts decades, replacing disposable plastic food storage and resisting thermal shock."},
+{"n":168,"material":"metal","title":"Klean Kanteen Steel Bottles","text":"Food-grade stainless steel vessels eliminate single-use plastic water bottles with infinite reusability."},
+{"n":169,"material":"plastics","title":"Rothy's Recycled Plastic Footwear","text":"Post-consumer PET bottles are spun into thread and 3D-knitted into washable, low-waste shoes and bags."},
+{"n":170,"material":"rubber","title":"SugaMat Recycled Wetsuit Yoga Mats","text":"Retired neoprene surfing wetsuits are shredded and bonded into cushioned, grippy exercise surfaces."},
+{"n":171,"material":"textiles","title":"Climbing Rope Dog Leashes","text":"Retired dynamic climbing ropes, tested for strength but expired for human safety, are repurposed into colorful pet leads."},
+{"n":172,"material":"energy","title":"MPOWERD Luci Solar Lights","text":"Inflatable, lightweight solar lanterns charge during the day for off-grid illumination in camping and disaster relief."},
+{"n":173,"material":"plastics","title":"EcoTiles Recycled Plastic Roofing","text":"Post-consumer mixed plastic is extruded into interlocking roof tiles that outlast clay and asphalt."},
+{"n":174,"material":"glass","title":"IceStone Recycled Glass Countertops","text":"Cement-based terrazzo containing 100% recycled glass from curbside collection replaces quarried stone."},
+{"n":175,"material":"wood","title":"Brooklyn Butcher Blocks Reclaimed Wood","text":"Salvaged timber from demolished New York buildings is milled into durable kitchen cutting surfaces."},
+{"n":176,"material":"metal","title":"Lodge Cast Iron Cookware","text":"Generational-durable iron skillets and Dutch ovens eliminate the disposable non-stick pan cycle."},
+{"n":177,"material":"glass","title":"Glass Dharma Drinking Straws","text":"Borosilicate glass straws are dishwasher-safe and shatter-resistant, replacing billions of disposable plastic straws."},
+{"n":178,"material":"bamboo","title":"Bambu Bamboo Cutlery","text":"Renewable bamboo is carved into lightweight, compostable forks, spoons, and knives for home and travel."},
+{"n":179,"material":"plants","title":"Wheat Straw Biocomposite Tableware","text":"Agricultural residue from wheat harvest is blended into durable, microwave-safe plates and bowls."},
+{"n":180,"material":"rubber","title":"Recycled Rubber Doormats","text":"Tire crumb is bonded into heavy-duty entrance mats that trap dirt while diverting rubber from landfills."},
+{"n":181,"material":"cork","title":"Cork Yoga Blocks and Props","text":"Renewable cork bark is carved into firm, antimicrobial yoga props that grip better than foam."},
+{"n":182,"material":"rubber","title":"Natural Rubber Resistance Bands","text":"Hevea tree latex is tapped sustainably and formed into durable exercise bands without synthetic additives."}]},
+{"name":"Energy & Technology","entries":[{"n":183,"material":"energy","title":"Oxford PV Perovskite Solar Cells","text":"Thin-film photovoltaic layers achieve higher efficiency than silicon while using less embodied energy in manufacturing."},
+{"n":184,"material":"energy","title":"Physee SmartWindows","text":"Thin solar strips line the window frame while sensors track light and temperature, so a building can adjust its shading and ventilation to save energy. Physee is now part of the building software company Next Sense.","source":"https://candysdirt.com/2018/07/10/clear-winner-transparent-solar-power-generating-windows-a-reality/"},
+{"n":185,"material":"energy","title":"Pavegen Kinetic Floor Tiles","text":"Kinetic energy from foot traffic in transit hubs is converted by electromagnetic generators beneath the tile into electricity for LED lighting and data systems."},
+{"n":186,"material":"energy","title":"Ampy Motion-Powered Wearables","text":"The wearable Ampy Move, on sale in 2016, stored energy from body movement to charge a phone. Its maker claimed an hour of exercise gave about an hour of normal use.","source":"https://the-gadgeteer.com/2016/01/07/ampy-move/"},
+{"n":187,"material":"energy","title":"Aeromine Bladeless Wind Systems","text":"Rooftop wind energy harvesters use aerodynamic principles without external rotating blades, safe for birds and bats."},
+{"n":188,"material":"energy","title":"Dandelion Energy Geothermal Heat Pumps","text":"Residential ground-source systems use stable earth temperatures to heat and cool homes with 400% efficiency."},
+{"n":189,"material":"energy","title":"Nest Learning Thermostats","text":"Machine learning algorithms reduce household HVAC energy consumption by 10-15% through occupancy detection and scheduling."},
+{"n":190,"material":"energy","title":"Philips Hue LED Ecosystem","text":"Low-wattage smart bulbs with daylight-responsive automation reduce lighting energy by 80% versus incandescent."},
+{"n":191,"material":"energy","title":"Electrolux Induction Cooktops","text":"Electromagnetic cooking transfers 90% of energy to cookware versus 40% for gas, eliminating combustion indoors."},
+{"n":192,"material":"energy","title":"Urban Electric Power Zinc Batteries","text":"Rechargeable zinc-manganese dioxide batteries, using the same chemistry as household alkaline cells, provide non-toxic grid storage without lithium mining impacts."},
+{"n":193,"material":"energy","title":"Energy Vault Gravity Storage","text":"Mechanical potential energy towers lift recycled debris blocks with renewable power, releasing energy on demand."},
+{"n":194,"material":"energy","title":"Brenmiller Thermal Storage Rocks","text":"Crushed rock is heated to about 650°C with surplus renewable energy, storing heat for industrial steam generation."},
+{"n":195,"material":"energy","title":"Onyx Solar BIPV Glass","text":"Transparent, opaque, and decorative photovoltaic glass replaces conventional curtain wall while generating power."},
+{"n":196,"material":"energy","title":"Agrivoltaic Canopy Design","text":"Elevated solar panels allow crop cultivation underneath, doubling land productivity and reducing irrigation evaporation."},
+{"n":197,"material":"systems","title":"Regenerative Landscape Design Systems","text":"Permaculture and holistic planned grazing restore soil carbon, rebuild watersheds, and eliminate synthetic inputs through designed ecosystems."}]}]
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),MATS={
+wood:['Wood','#b98352'],bamboo:['Bamboo','#d3bd6a'],cork:['Cork','#c4915a'],plants:['Plants and crop waste','#7f9a45'],mycelium:['Mycelium','#e9dfcb'],
+seaweed:['Seaweed and algae','#1f7a68'],paper:['Paper and pulp','#d9c3a0'],textiles:['Textiles','#4a6795'],plastics:['Plastics and polymers','#e4e9ea'],rubber:['Rubber','#4b4d50'],
+metal:['Metal','#a3adb3'],glass:['Glass and ceramics','#a9d8cf'],earth:['Earth, stone and concrete','#b5674a'],energy:['Power and energy','#22408c'],systems:['Systems and methods','#ff8a3d']},
+// One per section, in data order: label position on the picture (%), the part of it used as an icon, ground colour, text colour
+LOOK=[
+{x:42,y:89,crop:'520 235 180 180',bg:'light-dark(#f3c3ad,#40221a)'},
+{x:47.5,y:9,crop:'455 20 530 410',bg:'light-dark(#f5da7d,#3a2f0f)'},
+{x:72,y:89,crop:'955 265 185 165',bg:'light-dark(#dcc7a3,#32291b)'},
+{x:22.5,y:89,crop:'270 215 225 185',bg:'light-dark(#b9cbf0,#1c2a49)'},
+{x:88.3,y:89,crop:'1145 230 260 210',bg:'light-dark(#c5dd9a,#24361a)'},
+{x:58.6,y:89,crop:'760 225 155 175',bg:'light-dark(#a6dccf,#12382f)'},
+{x:91,y:24,crop:'535 70 340 160',bg:'light-dark(#1f3a85,#14265c)',ink:'#f3f6ff'}];
+// Draw one repeating tile per material, from a fixed seed so it never changes
+let seed=7;const r=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return +(b+(a-b)*seed/2147483647).toFixed(1)},
+many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
+blob=(x,y,s,c)=>`<path fill="${c}" d="M${x} ${y}l${r(s,2)} ${r(s/2,-s/2)}l${r(s/2,-2)} ${r(s,3)}l${-r(s,3)} ${r(s/2,0)}z"/>`,
+any=(...c)=>c[Math.floor(r(c.length-.01,0))],
+line=(d,c,w,x='')=>`<path fill="none" stroke="${c}" stroke-width="${w}" ${x} d="${d}"/>`,
+ART={
+wood:()=>many(13,i=>line(`M${i*9+3} 0q${i%3*4-4} 30 0 60t0 60`,i%2?'#8d5c33':'#a26c40',i%3+1))+'<ellipse cx="58" cy="62" rx="7" ry="15" fill="#7a4a27"/>'+line('M58 38q17 24 0 48q-17-24 0-48','#8d5c33',2),
+bamboo:()=>many(5,i=>`<rect x="${i*24}" width="22" height="120" fill="${i%2?'#dcc878':'#c8b05a'}"/><rect x="${i*24+4}" width="4" height="120" fill="#eee0a0"/><rect x="${i*24}" y="${i*47%110}" width="22" height="4" fill="#8f7a34"/>`),
+cork:()=>many(150,()=>blob(r(118),r(118),7,any('#8a5a30','#dcb07c','#a87443','#6e4422'))),
+plants:()=>many(9,i=>{const x=i%3*40+20,y=(i/3|0)*40+20,a=i*67%360;return`<g transform="translate(${x} ${y}) rotate(${a})"><path fill="${any('#a9c05f','#5f7a2e','#c7d482')}" d="M0-18Q13 0 0 18Q-13 0 0-18"/>${line('M0-15V20','#48601f',1.4)}</g>`}),
+mycelium:()=>many(34,()=>{const x=r(120),y=r(120);return line(`M${x} ${y}q${r(20,-20)} ${r(20,-20)} ${r(36,-36)} ${r(36,-36)}`,any('#fffaf0','#cbb994','#b9a47b'),r(3,.8),'stroke-linecap="round"')}),
+seaweed:()=>many(6,i=>line(`M${i*20+10} 0q-14 15 0 30t0 30t0 30t0 30`,any('#36a38a','#125545','#6cc3a4'),i%2?9:5,'stroke-linecap="round"')),
+paper:()=>many(8,i=>line('M0 '+(i*15+7)+'q7.5-11 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0','#a88a5c',2)+line(`M0 ${i*15+13.5}H120`,'#c0a478',1.5)),
+textiles:()=>many(10,y=>many(10,x=>(x+y)%2?`<rect x="${x*12}" y="${y*12}" width="12" height="12" fill="#5e7cac"/>`+line(`M${x*12} ${y*12+4}h12m-12 4h12`,'#8ba5cc',1):line(`M${x*12+4} ${y*12}v12m4-12v12`,'#33496f',1))),
+plastics:()=>many(70,()=>blob(r(116),r(116),14,any('#e8452c','#2a7de1','#f7c630','#20a67a','#fff','#1b1f24','#f29bb8'))),
+rubber:()=>many(5,y=>many(5,x=>`<path fill="${(x+y)%2?'#2b2d30':'#6a6d71'}" d="M${x*24} ${y*24}l12 6v14l-12-6zM${x*24+24} ${y*24}l-12 6v14l12-6z"/>`)),
+metal:()=>'<path fill="#c3ccd1" d="M0 0h40L0 90zM80 0h40v20L74 120H30z"/>'+many(30,i=>line(`M0 ${i*4+1}H120`,i%2?'#8d989e':'#ffffff66',.8)),
+glass:()=>many(16,()=>blob(r(100),r(100),34,any('#d9f3ee','#69b5a8','#3f8f84','#fff','#8fcbe0'))),
+earth:()=>many(6,i=>`<path fill="${['#c47a58','#9d5238','#d59a77','#b5674a','#874430','#cd8a64'][i]}" d="M0 ${i*20+3}q30-7 60 0t60 0V${i*20+20}q-30 7-60 0t-60 0z"/>`)+many(40,()=>`<circle cx="${r(118)}" cy="${r(118)}" r="${r(2,.6)}" fill="${any('#f0cfb4','#5e2b1c')}"/>`),
+energy:()=>many(4,y=>many(4,x=>`<path fill="${(x+y)%2?'#2d52ad':'#1b3478'}" d="M${x*30+3} ${y*30}h24l3 3v24l-3 3h-24l-3-3v-24z"/>`+line(`M${x*30+10} ${y*30}v30m10-30v30`,'#a9bfee',1.2))),
+systems:()=>many(4,y=>many(4,x=>`<g transform="translate(${x*30+15} ${y*30+15}) rotate(${(x*3+y*5)%4*90})">${line('M-15 0A15 15 0 0 0 0-15','#7a3208',4)}${line('M15 0A15 15 0 0 0 0 15','#ffe0c7',4)}</g>`))};
+const tiles={};
+for(const k in MATS){tiles[k]=ART[k]();document.documentElement.style.setProperty('--i-'+k,`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">${tiles[k]}</svg>`)}")`)}
+const defs=document.querySelector('.scene defs');
+defs.innerHTML+=Object.keys(MATS).map(k=>`<pattern id="p${k}" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(${k==='earth'?1:.5})">${tiles[k]}</pattern>`).join('')
++`<pattern id="pshingle" width="30" height="24" patternUnits="userSpaceOnUse"><path fill="#b9583a" d="M0 0h29v11H0zM15 12h15v11H15zM0 12h14v11H0z"/><path fill="#7d3420" d="M0 10h30v2H0zM0 22h30v2H0z"/></pattern>`;
+document.querySelector('.scene').id='scene';
+const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),
+sw=(m,i=0)=>`class="sw" style="--c:${MATS[m][1]};--i:var(--i-${m});--p:${i*37%110}px ${i*61%110}px"`;
+
+const secs=JSON.parse($('data').textContent),all=[];
+const slug=t=>t.normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/[\s_-]+/g,'-');
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+secs.forEach((s,si)=>s.entries.forEach(e=>all.push({n:e.n,s:si,m:e.material,t:e.title,d:e.text,src:e.source,was:e.formerId,id:slug(e.title),k:fold([e.title,e.text,s.name,MATS[e.material][0]].join(' '))})));
+// Renamed entries keep their old links and saves
+const byId=new Map(all.map(e=>[e.id,e])),now=new Map(all.filter(e=>e.was).map(e=>[e.was,e.id])),cur=i=>now.get(i)||i;
+
+const icon=i=>`<svg viewBox="${LOOK[i].crop}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-art"/></svg>`;
+{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='scene-art';const v=$('scene');g.append(...[...v.children].filter(c=>c.tagName!=='defs'));v.append(g)}
+$('pins').innerHTML=secs.map((s,i)=>`<a class="pin" href="#section-${i}" style="left:${LOOK[i].x}%;top:${LOOK[i].y}%">${esc(s.name)} <b>${s.entries.length}</b></a>`).join('');
+$('index').innerHTML=secs.map((s,i)=>`<a href="#section-${i}">${icon(i)}${esc(s.name)}</a>`).join('');
+$('mats').innerHTML=Object.keys(MATS).map(m=>`<button data-m="${m}" aria-pressed="false"><i ${sw(m)}></i>${MATS[m][0]}<small>${all.filter(e=>e.m===m).length} entries</small></button>`).join('');
+const common=i=>{const c={};all.forEach(e=>{if(e.s===i&&e.m!=='systems')c[e.m]=(c[e.m]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).map(m=>MATS[m][0].toLowerCase())};
+$('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" style="--sb:${LOOK[i].bg};${LOOK[i].ink?`--si:${LOOK[i].ink};--mark:#a8480c`:''}"><div class="in"><header>${icon(i)}<div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="${e.id}"><div ${sw(e.m,e.n)}></div><div><h3><a href="#${e.id}" aria-label="Link to entry ${e.n}">${e.n}</a> <span></span></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
+for(const e of all){e.el=$(e.id);e.ti=e.el.querySelector('h3 span');e.tx=e.el.querySelector('p');e.sv=e.el.querySelector('.save')}
+
+const st={q:'',s:null,m:null,fav:false};let saved=new Set(),store=null,drawn=null;
+const KEY='eco-saved';try{saved=new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(cur).filter(i=>byId.has(i)))}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify([...saved]))}catch{}};
+function hl(el,text,words){
+  el.textContent='';const f=fold(text);if(!words.length||f.length!==text.length){el.textContent=text;return}
+  const on=new Uint8Array(text.length);for(const w of words)for(let i=f.indexOf(w);i>=0;i=f.indexOf(w,i+1))on.fill(1,i,i+w.length);
+  for(let i=0,j;i<text.length;i=j){for(j=i;j<text.length&&on[j]===on[i];)j++;const s=text.slice(i,j);if(on[i]){const m=document.createElement('mark');m.textContent=s;el.append(m)}else el.append(s)}
+}
+const options=(el,first,rows,value)=>{el.innerHTML=`<option value="">${first}</option>`+rows.map(([v,t,c])=>`<option value="${v}"${c?'':' disabled'}>${esc(t)} (${c})</option>`).join('');el.value=value??'';el.classList.toggle('on',value!==null)};
+function draw(){
+  const words=fold(st.q).split(/\s+/).filter(Boolean),wk=words.join(' '),cm={},cs={},perSec={};let n=0;
+  for(const e of all){
+    const base=words.every(w=>e.k.includes(w))&&(!st.fav||saved.has(e.id)),inS=st.s===null||e.s===st.s,inM=!st.m||e.m===st.m;
+    if(base&&inS)cm[e.m]=(cm[e.m]||0)+1;if(base&&inM)cs[e.s]=(cs[e.s]||0)+1;
+    e.ok=base&&inS&&inM;if(e.ok){n++;perSec[e.s]=1}
+    e.el.hidden=!e.ok;
+    if(wk!==drawn){hl(e.ti,e.t,words);hl(e.tx,e.d,words)}
+    const is=saved.has(e.id);e.sv.setAttribute('aria-pressed',is);e.sv.setAttribute('aria-label',(is?'Remove from saved: ':'Save ')+e.t);
+  }
+  drawn=wk;
+  const f=!!(st.q||st.s!==null||st.m||st.fav);
+  document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav)});
+  options($('fs'),'Section',secs.map((s,i)=>[i,s.name,cs[i]||0]),st.s);
+  options($('fm'),'Material',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
+  $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
+  $('n').textContent=f?`${n} of ${all.length} entries`:`All ${n} entries`;
+  $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);
+  $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark beside any entry to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
+}
+const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
+function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false});$('q').value='';draw()}
+function show(id){
+  if(/^section-\d$/.test(id)){clear();$(id)?.scrollIntoView();return}
+  const e=byId.get(cur(id));if(!e){$(id)?.scrollIntoView();return}
+  if(!e.ok)clear();e.el.scrollIntoView({block:'center',behavior:'instant'});e.el.classList.remove('hit');void e.el.offsetWidth;e.el.classList.add('hit')}
+function say(t){$('msg').textContent=t}
+const early=new Map();
+async function put(col,id,add){const old=byId.get(id).was;if(add)await col.doc(id).set({saved:true});else{await col.doc(id).delete();if(old)await col.doc(old).delete()}}
+async function toggle(id){
+  const add=!saved.has(id);add?saved.add(id):saved.delete(id);local();draw();
+  if(!store){early.set(id,add);return}
+  try{await put(store,id,add)}catch{say('Saved in this browser only')}
+}
+$('q').addEventListener('input',e=>{st.q=e.target.value;draw();results()});
+$('fs').onchange=e=>{st.s=e.target.value===''?null:+e.target.value;draw();results()};
+$('fm').onchange=e=>{st.m=e.target.value||null;draw();results()};
+$('fav').onclick=()=>{st.fav=!st.fav;say('');draw();results()};
+$('clr').onclick=()=>{clear();results()};
+$('rnd').onclick=()=>show(all[Math.floor(Math.random()*all.length)].id);
+$('cp').onclick=async()=>{const t=all.filter(e=>saved.has(e.id)).map(e=>`${e.n}. ${e.t}. ${e.d}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied')}catch{say('Copying was blocked by the browser')}};
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-m],[data-save],a[href^="#"]');if(!b)return;
+  if(b.dataset.save)toggle(b.dataset.save);
+  else if(b.dataset.m){const v=b.dataset.m;st.m=st.m===v?null:v;draw();results()}
+  else{const id=b.getAttribute('href').slice(1);ev.preventDefault();if(location.hash.slice(1)===id)show(id);else location.hash=id}
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const start=d=>{if(d&&typeof d==='object'){for(const k in st)if(k in d)st[k]=d[k];if(!(st.m in MATS))st.m=null;$('q').value=st.q||''}draw();if(!d?.keep&&location.hash)show(location.hash.slice(1))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st,keep:true}));
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+
+(async()=>{ // On claude.ai each signed-in viewer's shortlist is private to them and follows them across devices; elsewhere it stays in the browser
+  if(!window.claude?.use)return;
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await user?.id();if(!db||!id)return;
+    const col=db.collection('data/users/'+id);
+    col.onSnapshot(async s=>{
+      const next=new Set(s.docs.map(d=>cur(d.id)).filter(i=>byId.has(i)));
+      if(!store){if(s.metadata?.fromCache)return;store=col;
+        for(const [k,add] of early){add?next.add(k):next.delete(k);try{await put(col,k,add)}catch{say('Saved in this browser only')}}early.clear()}
+      saved=next;local();draw()
+    },()=>{store=null});
+  }catch{}
+})();
+}
+</script></body></html>
