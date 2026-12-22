@@ -35,10 +35,13 @@ The build checks the data (numbering, repeated titles, unknown materials, source
 - `title` and `text`.
 - `detail` (optional): a sentence or two of extra facts from the source, shown on the entry's page.
 - `source`: an https link, shown as "Source".
+- `buy` (optional): where to buy it. `url` (https, without tracking codes) and `seller` are required. Add `item` when the shop sells an example of the entry instead of the exact thing, `note` for anything a buyer should know, and `"quote": true` when there is no price or online checkout.
+- `photo` (optional): `file` (in `images/`, with a smaller copy in `images/small/`), `shows`, `by`, `license`, `licenseUrl` and `page`. Use only photos whose license allows reuse.
 - `formerId` (optional): the link name an entry had before it was retitled. It keeps old links and saved entries working. Links are the title in lower case with hyphens.
 
 ## Good to know
 
 - The material notes and questions on entry pages are general. They describe the material, not the product. Each links to a Wikipedia article for background.
 - Every entry was checked against one published source in December 2026. Some of those sources are the makers' own pages, so their figures are claims, not independent findings.
+- Shop links were checked in December 2026. Prices and stock change.
 - Shortlists are kept in the reader's browser. When the one-file copy runs as a claude.ai artifact, they are kept with the reader's account instead.

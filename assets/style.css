@@ -9,6 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 h1,h2,h3,.logo{font-family:Gabarito,Figtree,system-ui,sans-serif;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:3px solid var(--peel);outline-offset:2px}
+.sw>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .sw{background-color:var(--c);background-image:var(--i);background-size:110px;background-position:var(--p)}
 /* first screen */
 .hero{background:var(--sky);overflow:hidden}
@@ -72,6 +73,8 @@ mark{background:var(--mark);color:light-dark(#12261d,#fff);border-radius:2px}
 .strip{background:var(--bg)}.strip nav{padding-block:8px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42vw);background:var(--sb);color:var(--si,var(--ink))}
 .top>.sw{background-size:clamp(260px,32vw,520px);min-height:min(620px,72vh)}
+.top figure{margin:0;display:flex;flex-direction:column;background:var(--kelp);color:#f1f7ee}.top figure .sw{flex:1;position:relative;min-height:min(560px,66vh)}.top figure img{position:absolute;inset:0}
+figcaption{font-size:14px;line-height:1.45;padding:10px 16px 12px}figcaption a{color:inherit;text-underline-offset:3px}
 .say{padding:clamp(20px,3vw,44px) clamp(20px,4vw,64px) clamp(28px,4vw,60px) max(16px,2.5vw,calc((100vw - 1304px)/2 + 2.5vw));display:flex;flex-direction:column;align-items:flex-start}
 .crumb{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 auto}.crumb a{color:inherit;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
 .page h1{margin-top:28px;overflow-wrap:break-word}
@@ -83,6 +86,7 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 26px}dt{font-size:14px;o
 .top[style*="--si"] .btn{color:#14265c}.top .btn svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .top .btn[aria-pressed=true]{background:var(--peel);color:#1c1206}.top .btn[aria-pressed=true] svg{fill:currentColor}
 .top .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.top .btn:hover{filter:brightness(1.12)}
+.top .btn.buy{text-decoration:none}.shop{font-size:15px;max-width:36em;margin:12px 0 0}
 .know{background:var(--kelp);color:#f1f7ee;padding-block:clamp(32px,4.5vw,64px)}
 .know .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,96px)}
 .page h2{font-size:clamp(25px,2.8vw,34px)}
@@ -96,7 +100,7 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 26px}dt{font-size:14px;o
 .turn b{font:700 clamp(18px,2vw,24px)/1.2 Gabarito,Figtree,system-ui,sans-serif;text-wrap:balance}.turn small{font-size:15px}
 /* about */
 footer{background:var(--kelp);color:#f1f7ee;padding-block:clamp(36px,5vw,72px) 28px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 48px;margin-top:22px}
 .cols h3{margin-bottom:8px}.cols p{margin:0;color:#c9dccf}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:36px;border-top:1px solid #ffffff2e;padding-top:14px}
 .end a{color:inherit;min-height:44px;display:flex;align-items:center;margin-inline-start:auto}
@@ -111,7 +115,7 @@ footer{background:var(--kelp);color:#f1f7ee;padding-block:clamp(36px,5vw,72px) 2
 #mats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}#mats button{font-size:15px}.cols{grid-template-columns:1fr}
 article{grid-template-columns:58px minmax(0,1fr) 44px;gap:0 12px}article>.sw{height:88px}.sec header{gap:4px 16px}.tools select{padding-inline:12px 26px;background-position:right 15px center,right 8px center}.end a{margin:0}}
 @media(max-width:940px){.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.top{grid-template-columns:1fr}.top>.sw{order:-1;min-height:190px;background-size:240px}.page h1{margin-top:14px}.know .in{grid-template-columns:1fr}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top{grid-template-columns:1fr}.top>.sw,.top figure{order:-1}.top>.sw{min-height:190px;background-size:240px}.top figure .sw{min-height:270px}.page h1{margin-top:14px}.know .in{grid-template-columns:1fr}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}}
 :root{--i-wood:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%221%22%20%20d%3D%22M3%20-1q-4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%222%22%20%20d%3D%22M12%20-1q0%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%223%22%20%20d%3D%22M21%20-1q4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%221%22%20%20d%3D%22M30%20-1q-4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%222%22%20%20d%3D%22M39%20-1q0%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%223%22%20%20d%3D%22M48%20-1q4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%221%22%20%20d%3D%22M57%20-1q-4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%222%22%20%20d%3D%22M66%20-1q0%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%223%22%20%20d%3D%22M75%20-1q4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%221%22%20%20d%3D%22M84%20-1q-4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%222%22%20%20d%3D%22M93%20-1q0%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%223%22%20%20d%3D%22M102%20-1q4%2030%200%2060t0%2062%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a26c40%22%20stroke-width%3D%221%22%20%20d%3D%22M111%20-1q-4%2030%200%2060t0%2062%22%2F%3E%3Cellipse%20cx%3D%2258%22%20cy%3D%2262%22%20rx%3D%227%22%20ry%3D%2215%22%20fill%3D%22%237a4a27%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238d5c33%22%20stroke-width%3D%222%22%20%20d%3D%22M58%2038q17%2024%200%2048q-17-24%200-48%22%2F%3E%3C%2Fsvg%3E");
 --i-bamboo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20x%3D%220%22%20width%3D%2222%22%20height%3D%22120%22%20fill%3D%22%23c8b05a%22%2F%3E%3Crect%20x%3D%224%22%20width%3D%224%22%20height%3D%22120%22%20fill%3D%22%23eee0a0%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%238f7a34%22%2F%3E%3Crect%20x%3D%2224%22%20width%3D%2222%22%20height%3D%22120%22%20fill%3D%22%23dcc878%22%2F%3E%3Crect%20x%3D%2228%22%20width%3D%224%22%20height%3D%22120%22%20fill%3D%22%23eee0a0%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2247%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%238f7a34%22%2F%3E%3Crect%20x%3D%2248%22%20width%3D%2222%22%20height%3D%22120%22%20fill%3D%22%23c8b05a%22%2F%3E%3Crect%20x%3D%2252%22%20width%3D%224%22%20height%3D%22120%22%20fill%3D%22%23eee0a0%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2294%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%238f7a34%22%2F%3E%3Crect%20x%3D%2272%22%20width%3D%2222%22%20height%3D%22120%22%20fill%3D%22%23dcc878%22%2F%3E%3Crect%20x%3D%2276%22%20width%3D%224%22%20height%3D%22120%22%20fill%3D%22%23eee0a0%22%2F%3E%3Crect%20x%3D%2272%22%20y%3D%2231%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%238f7a34%22%2F%3E%3Crect%20x%3D%2296%22%20width%3D%2222%22%20height%3D%22120%22%20fill%3D%22%23c8b05a%22%2F%3E%3Crect%20x%3D%22100%22%20width%3D%224%22%20height%3D%22120%22%20fill%3D%22%23eee0a0%22%2F%3E%3Crect%20x%3D%2296%22%20y%3D%2278%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%238f7a34%22%2F%3E%3C%2Fsvg%3E");

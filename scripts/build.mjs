@@ -1,6 +1,6 @@
 // Checks the data, then writes the public site (index.html, entries/, assets/, sitemap.xml)
 // and dist/single.html, a one-file copy where entries open inside the page. No dependencies.
-import {readFileSync, writeFileSync, mkdirSync, rmSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, rmSync, existsSync} from 'node:fs';
 const SITE = 'https://btodder.github.io/eco-design-solutions/';
 const at = p => new URL('../' + p, import.meta.url);
 const read = p => readFileSync(at(p), 'utf8').trim();
@@ -17,6 +17,14 @@ all.forEach((e, i) => {
   if (!/^[a-z0-9-]+$/.test(e.id)) problems.push(`Entry ${e.n} needs a title that makes a plain link: ${e.id}`);
   if (!/^https:\/\//.test(e.src || '')) problems.push(`Entry ${e.n} needs a source, as an https link`);
   if (e.was && ids.has(e.was)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${e.was}`);
+  if (e.ph) {
+    for (const k of ['file', 'shows', 'by', 'license', 'page']) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
+    for (const d of ['images/', 'images/small/']) if (!existsSync(at(d + e.ph.file))) problems.push(`Missing file: ${d}${e.ph.file}`);
+  }
+  if (e.buy) {
+    if (!/^https:\/\//.test(e.buy.url || '') || !e.buy.seller) problems.push(`The purchase link of entry ${e.n} needs an https "url" and a "seller"`);
+    if (/[?&](utm_|srsltid|gclid|ref=|tag=)/.test(e.buy.url)) problems.push(`The purchase link of entry ${e.n} carries tracking`);
+  }
   titles.add(e.t); ids.add(e.id);
 });
 for (const m in MATS) if (!NOTES[m] || !READ[m]) problems.push(`Material ${m} needs a note and background reading in src/shared.js`);
