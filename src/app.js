@@ -97,6 +97,12 @@ document.addEventListener('click',ev=>{
 });
 // Saves made on an entry's own page show here after going back
 addEventListener('pageshow',e=>{if(e.persisted&&!store){saved=stored();draw()}});
+// Text moves when the web font arrives, so keep the linked section in place for a few seconds, unless the reader moves on
+if(/^#(section|entry)-/.test(location.hash)){
+  const o=new ResizeObserver(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})),stop=()=>o.disconnect();
+  o.observe($('list'));o.observe(document.body);setTimeout(stop,5000);
+  for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,stop,{once:true,passive:true});
+}
 let last=location.hash.slice(1);
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);show(id);last=id});
 
