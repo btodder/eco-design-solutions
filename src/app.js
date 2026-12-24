@@ -85,6 +85,10 @@ $('fs').onchange=e=>{st.s=e.target.value===''?null:+e.target.value;draw();result
 $('fm').onchange=e=>{st.m=e.target.value||null;draw();results()};
 $('fav').onclick=()=>{st.fav=!st.fav;say('');draw();results()};
 $('clr').onclick=()=>{clear();results()};
+// Second view of the same list: pictures only. The choice is remembered
+const view=pics=>{$('list').classList.toggle('pics',pics);$('view').textContent=pics?'Show names and details':'Pictures only';try{localStorage.setItem('eco-view',pics?'pics':'')}catch{}};
+$('view').onclick=()=>{view(!$('list').classList.contains('pics'));results()};
+try{if(localStorage.getItem('eco-view'))view(true)}catch{}
 $('rnd').onclick=()=>{location.href=link(all[Math.floor(Math.random()*all.length)])};
 $('cp').onclick=async()=>{const t=all.filter(e=>saved.has(e.id)).map(e=>`${e.n}. ${e.t}. ${e.d}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied')}catch{say('Copying was blocked by the browser')}};
 document.addEventListener('click',ev=>{
