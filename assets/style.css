@@ -99,6 +99,7 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
 body{overflow-x:clip}
+main.page{touch-action:pan-y pinch-zoom}
 .turn{gap:12px;padding:16px max(16px,2.5vw)}.turn a,.turn a:last-child{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}.turn a:hover{border-color:var(--blue)}.turn small{color:var(--blue)}
 /* anything on its own that can be tapped looks like a button; links inside a sentence or a credit stay links */
 nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
