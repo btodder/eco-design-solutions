@@ -96,6 +96,7 @@ if(/^#(section|entry)-/.test(location.hash)){
   o.observe($('list'));o.observe(document.body);setTimeout(stop,5000);
   for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,stop,{once:true,passive:true});
 }
+swipe();
 let last=location.hash.slice(1);
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);show(id);last=id});
 

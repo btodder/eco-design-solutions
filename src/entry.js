@@ -5,3 +5,4 @@ const mark=()=>{const is=read().has(id);b.setAttribute('aria-pressed',is);b.quer
 b.onclick=()=>{const s=read();s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch{document.querySelector('.said').textContent='This browser is blocking saved entries'}mark()};
 document.querySelector('[data-copy]').onclick=e=>copyLink(e.currentTarget);
 addEventListener('pageshow',mark);
+swipe();
