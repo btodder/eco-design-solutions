@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i);
 for(const k in MATS)document.documentElement.style.setProperty('--i-'+k,tileUrl(k));
 const secs=JSON.parse($('data').textContent),all=flatten(secs);
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0]].join(' '));
+for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0],...e.tags].join(' '));
 // Entries have their own files on the public site; the single-file copy opens them inside the page
 const link=e=>PAGES?`entries/${e.id}/`:'#'+e.id;
 // Renamed entries keep their old links and saves
@@ -12,7 +12,7 @@ const byId=new Map(all.map(e=>[e.id,e])),now=new Map(all.filter(e=>e.was).map(e=
 $('index').innerHTML=secs.map((s,i)=>{const e=all[LOOK[i]-1];return`<a href="#section-${i}"><i ${sw(e.m,e.n)}>${img(e,'',PAGES)}</i>${esc(s.name)}</a>`}).join('');
 $('mats').innerHTML=Object.keys(MATS).map(m=>`<button data-m="${m}" aria-pressed="false"><i ${sw(m)}></i>${MATS[m][0]}<small>${all.filter(e=>e.m===m).length} entries</small></button>`).join('');
 const common=i=>{const c={};all.forEach(e=>{if(e.s===i&&e.m!=='systems')c[e.m]=(c[e.m]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).map(m=>MATS[m][0].toLowerCase())};
-$('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" ><div class="in"><header><div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
+$('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" ><div class="in"><header><div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.tags.map(t=>`<a href="#tag-${slug(t)}">${esc(t)}</a>`).join('')}${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
 for(const e of all){e.el=$('entry-'+e.n);e.ti=e.el.querySelector('h3 span');e.tx=e.el.querySelector('p');e.sv=e.el.querySelector('.save')}
 
 const st={q:'',s:null,m:null,fav:false};let saved=new Set(),store=null,drawn=null;
@@ -62,6 +62,8 @@ function show(id){ // Section, material, entry or any other anchor
   }
   const m=/^material-(\w+)$/.exec(id);
   if(m&&m[1] in MATS){clear();st.m=m[1];draw();results();return}
+  const tag=/^tag-(.+)$/.exec(id),name=tag&&all.flatMap(e=>e.tags).find(t=>slug(t)===tag[1]);
+  if(name){clear();st.q=name;$('q').value=name;draw();results();return}
   if(/^section-\d$/.test(id))clear();
   if(id)$(id)?.scrollIntoView();
 }

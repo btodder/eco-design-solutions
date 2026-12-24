@@ -53,7 +53,7 @@ for(const k in MATS)tiles[k]=ART[k]();
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),
 sw=(m,i=0)=>`class="sw" style="--c:${MATS[m][1]};--i:var(--i-${m});--p:${i*37%110}px ${i*61%110}px"`,
 slug=t=>t.normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/[\s_-]+/g,'-'),
-flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,more:e.detail,src:e.source,ph:e.photo,buy:e.buy,was:e.formerId,id:slug(e.title)})));
+flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,more:e.detail,src:e.source,ph:e.photo,buy:e.buy,tags:e.tags||[],was:e.formerId,id:slug(e.title)})));
 const MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 // Up to six neighbors: same material and section first, then same material, then same section
 function related(e,all){
@@ -71,7 +71,7 @@ function entryPage(e,all,home,link){
   const [note,...ask]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
   return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
 <h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
-<dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd></div>`:''}</dl>
+<dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>Tag</dt>${e.tags.map(t=>`<dd><a href="${home}#tag-${slug(t)}">${esc(t)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd></div>`:''}</dl>
 <div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}</div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
 <section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p><p><a href="${home}#material-${e.m}">${e.m==='energy'?'See all power and energy entries':e.m==='systems'?'See all entries about systems and methods':'See all entries with '+mat.toLowerCase()}</a></p></div><div><h2>Before you specify it</h2><ul>${ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></section>
 <section class="more"><div class="in"><h2>Related entries</h2><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}>${img(x,home,!!home)}</i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></div></section>
