@@ -45,7 +45,7 @@ mkdirSync(at('assets/'), {recursive: true});
 writeFileSync(at('assets/style.css'), style + `\n:root{${Object.keys(MATS).map(k => `--i-${k}:${tileUrl(k)}`).join(';\n')}}\n`);
 writeFileSync(at('assets/entry.js'), `{\n${copy}\n${read('src/entry.js')}\n}\n`);
 rmSync(at('entries/'), {recursive: true, force: true});
-const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/footer>/)[0].replace('href="#top"', 'href="#"').replace('@@ABOUTLINK@@', '../../about/');
+const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/footer>/)[0].replace('href="#top"', 'href="#"');
 for (const e of all) {
   mkdirSync(at(`entries/${e.id}/`), {recursive: true});
   writeFileSync(at(`entries/${e.id}/index.html`), fill(shell, {TITLE: esc(e.t), TEXT: esc(e.d), URL: `${SITE}entries/${e.id}/`,
@@ -61,7 +61,7 @@ writeFileSync(at('about/index.html'), `<!DOCTYPE html>
 </head><body>
 <header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../#list">All entries</a><a href="./" aria-current="page">About</a></nav></div></header>
 ${about}
-<footer><div class="in end"><span>Eco-conscious design solutions</span><a href="#">Back to top</a></div></footer>
+<footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
 </body></html>
 `);
 // Send the address an entry had before it was retitled to its page

@@ -104,7 +104,9 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
-.end a{min-height:44px;display:flex;align-items:center}.end span{margin-inline-end:auto}
+.end span{margin-inline-end:auto}
+.end .up{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:940px){.index{display:flex;overflow-x:auto;gap:14px}.index a{flex:0 0 100px}
 .tools{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:1/-1}.tools>*{padding-inline:14px}html{scroll-padding-top:128px}
 .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -124,7 +126,7 @@ nav{gap:0 18px}.logo{width:100%;min-height:44px}
 <div id="list"></div><p class="in" id="none" hidden></p></main>
 </div>
 <div id="page" hidden></div>
-<footer><div class="in end"><span>Eco-conscious design solutions</span><a href="about/">About this list</a><a href="#top">Back to top</a></div></footer>
+<footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
 <template id="aboutpage"></template>
 <script type="application/json" id="data">
 [{"name":"Furniture & Interior Design","entries":[{"n":1,"material":"plastics","title":"The 3D-printed ECHO Chair by ZHA for Nagami","text":"By 3D-printing with recycled plastics, Nagami has created a new ecosystem for architecture and design, recovering what others have left behind, transforming waste into design, ready for a new life.","detail":"The chair is printed in PETG made from recycled industrial waste, including medical plastic.","source":"https://www.dezeen.com/2026/07/17/echo-chair-3d-printed-zha-nagami/"},
