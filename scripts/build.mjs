@@ -33,7 +33,8 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 const fill = (text, parts) => text.replace(/@@(\w+)@@/g, (_, k) => parts[k]);
 const template = read('src/template.html'), style = read('src/style.css'), copy = read('src/copy.js');
-const page = pages => fill(template, {STYLE: style,
+const about = read('src/about.html');
+const page = pages => fill(template, {STYLE: style, ABOUT: pages ? '' : about, ABOUTLINK: pages ? 'about/' : '#about',
   APP: [`const PAGES=${pages};`, shared, copy, read('src/app.js')].join('\n'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c').replace(/\},\{/g, '},\n{')}) + '\n';
 mkdirSync(at('dist/'), {recursive: true});
@@ -44,16 +45,29 @@ mkdirSync(at('assets/'), {recursive: true});
 writeFileSync(at('assets/style.css'), style + `\n:root{${Object.keys(MATS).map(k => `--i-${k}:${tileUrl(k)}`).join(';\n')}}\n`);
 writeFileSync(at('assets/entry.js'), `{\n${copy}\n${read('src/entry.js')}\n}\n`);
 rmSync(at('entries/'), {recursive: true, force: true});
-const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/footer>/)[0].replace('href="#top"', 'href="#"');
+const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/footer>/)[0].replace('href="#top"', 'href="#"').replace('@@ABOUTLINK@@', '../../about/');
 for (const e of all) {
   mkdirSync(at(`entries/${e.id}/`), {recursive: true});
   writeFileSync(at(`entries/${e.id}/index.html`), fill(shell, {TITLE: esc(e.t), TEXT: esc(e.d), URL: `${SITE}entries/${e.id}/`,
     WAS: e.was ? ` data-was="${esc(e.was)}"` : '', FOOTER: footer, PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
 }
+mkdirSync(at('about/'), {recursive: true});
+writeFileSync(at('about/index.html'), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>About this list | Eco-conscious design solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What the list covers, how far it has been checked, and where its photos come from.">
+<link rel="canonical" href="${SITE}about/">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../#list">All entries</a><a href="./" aria-current="page">About</a></nav></div></header>
+${about}
+<footer><div class="in end"><span>Eco-conscious design solutions</span><a href="#">Back to top</a></div></footer>
+</body></html>
+`);
 // Send the address an entry had before it was retitled to its page
 for (const e of all) if (e.was) {
   mkdirSync(at(`entries/${e.was}/`), {recursive: true});
   writeFileSync(at(`entries/${e.was}/index.html`), `<!DOCTYPE html>\n<html lang="en"><meta charset="utf-8"><title>${esc(e.t)}</title><meta http-equiv="refresh" content="0;url=../${e.id}/"><link rel="canonical" href="${SITE}entries/${e.id}/"><a href="../${e.id}/">${esc(e.t)}</a></html>\n`);
 }
-writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...all.map(e => `entries/${e.id}/`)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Built the main page, ${all.length} entry pages and dist/single.html`);
+writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', ...all.map(e => `entries/${e.id}/`)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`Built the main page, ${all.length} entry pages, the About page and dist/single.html`);

@@ -23,7 +23,7 @@ It is plain HTML, so any static host can serve it. To try it on your computer, r
 Then rebuild (Node 18 or later, nothing to install):
 
 ```
-npm run build
+npm run build   # also writes about/, the About page
 ```
 
 The build checks the data (numbering, repeated titles, unknown materials, source links) and writes `index.html`, `entries/`, `assets/` and `sitemap.xml`. Commit those, but don't edit them by hand. It also writes `dist/single.html`, a one-file copy where entries open inside the page.

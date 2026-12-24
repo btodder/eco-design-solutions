@@ -93,12 +93,13 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 24px;padding-top:18px;bo
 .turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px;margin:auto}
 .turn a{display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,36px) max(16px,2.5vw);color:var(--ink);text-decoration:none}.turn a:hover b{color:var(--blue)}.turn a:last-child{align-items:flex-end;text-align:end;border-left:1px solid var(--line)}
 .turn b{font-size:clamp(17px,2vw,22px);line-height:1.25;font-weight:600}.turn small{font-size:13px;color:var(--dim)}
-/* about */
-footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding-block:36px 20px}
-footer h2{font-size:21px;color:var(--ink)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 32px;margin-top:16px}
-.cols h3{margin:0 0 6px;font-size:13px;color:var(--ink)}.cols p{margin:0}
-.end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
-.end a{min-height:44px;display:flex;align-items:center;margin-inline-start:auto}
+/* footer and about page */
+footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+.about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
+.cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
+.end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
+.end a{min-height:44px;display:flex;align-items:center}.end span{margin-inline-end:auto}
 @media(max-width:940px){.index{display:flex;overflow-x:auto;gap:14px}.index a{flex:0 0 100px}
 .tools{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:1/-1}.tools>*{padding-inline:14px}html{scroll-padding-top:128px}
 .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}

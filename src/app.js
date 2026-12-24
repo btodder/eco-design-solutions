@@ -52,11 +52,12 @@ const STRIP='<header class="strip"><div class="in">'+document.querySelector('#ho
 function show(id){ // Section, material, entry or any other anchor
   const e=byId.get(cur(id));
   if(e&&PAGES){location.replace(link(e));return}
-  if(!$('page').hidden&&id==='about'){$(id).scrollIntoView();return}
-  if(!$('page').hidden||e){
+  const about=id==='about';
+  if(about&&PAGES){location.replace('about/');return}
+  if(!$('page').hidden||e||about){
     if($('page').hidden){back=scrollY;from=last}
-    $('page').hidden=!e;$('home').hidden=!!e;document.title=e?e.t:'Eco-conscious design solutions';
-    if(e){$('page').innerHTML=STRIP+entryPage(e,all,'',link);marks();scrollTo({top:0,behavior:'instant'});return}
+    const open=!!(e||about);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':'Eco-conscious design solutions';
+    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});return}
     if(id===from){scrollTo({top:back,behavior:'instant'});return}
   }
   const m=/^material-(\w+)$/.exec(id);
