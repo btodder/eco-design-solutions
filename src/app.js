@@ -7,7 +7,7 @@ for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0],...e.tags].jo
 // Entries have their own files on the public site; the single-file copy opens them inside the page
 const link=e=>PAGES?`entries/${e.id}/`:'#'+e.id;
 // Renamed entries keep their old links and saves
-const byId=new Map(all.map(e=>[e.id,e])),now=new Map(all.filter(e=>e.was).map(e=>[e.was,e.id])),cur=i=>now.get(i)||i;
+const byId=new Map(all.map(e=>[e.id,e])),now=new Map(all.flatMap(e=>e.was.map(w=>[w,e.id]))),cur=i=>now.get(i)||i;
 
 $('index').innerHTML=secs.map((s,i)=>{const e=all[LOOK[i]-1];return`<a href="#section-${i}"><i ${sw(e.m,e.n)}>${img(e,'',PAGES)}</i>${esc(s.name)}</a>`}).join('');
 $('mats').innerHTML=Object.keys(MATS).map(m=>`<button data-m="${m}" aria-pressed="false"><i ${sw(m)}></i>${MATS[m][0]}<small>${all.filter(e=>e.m===m).length} entries</small></button>`).join('');
@@ -70,7 +70,7 @@ function show(id){ // Section, material, entry or any other anchor
 const marks=()=>document.querySelectorAll('[data-keep]').forEach(b=>{const is=saved.has(b.dataset.keep);b.setAttribute('aria-pressed',is);b.querySelector('span').textContent=is?'Saved':'Save'});
 function say(t){$('msg').textContent=t}
 const early=new Map();
-async function put(col,id,add){const old=byId.get(id).was;if(add)await col.doc(id).set({saved:true});else{await col.doc(id).delete();if(old)await col.doc(old).delete()}}
+async function put(col,id,add){const old=byId.get(id).was;if(add)await col.doc(id).set({saved:true});else{await col.doc(id).delete();for(const w of old)await col.doc(w).delete()}}
 async function toggle(id){
   const add=!saved.has(id);add?saved.add(id):saved.delete(id);local();draw();
   if(!store){early.set(id,add);return}

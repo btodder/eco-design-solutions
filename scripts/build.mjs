@@ -16,7 +16,7 @@ all.forEach((e, i) => {
   if (titles.has(e.t) || ids.has(e.id)) problems.push(`Entry ${e.n} repeats a title: ${e.t}`);
   if (!/^[a-z0-9-]+$/.test(e.id)) problems.push(`Entry ${e.n} needs a title that makes a plain link: ${e.id}`);
   if (!/^https:\/\//.test(e.src || '')) problems.push(`Entry ${e.n} needs a source, as an https link`);
-  if (e.was && ids.has(e.was)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${e.was}`);
+  for (const w of e.was) if (ids.has(w)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${w}`);
   if (e.ph) {
     for (const k of ['file', 'shows', 'by', 'page', ...e.ph.maker ? [] : ['license']]) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
     for (const d of ['images/', 'images/small/']) if (!existsSync(at(d + e.ph.file))) problems.push(`Missing file: ${d}${e.ph.file}`);
@@ -49,7 +49,7 @@ const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/
 for (const e of all) {
   mkdirSync(at(`entries/${e.id}/`), {recursive: true});
   writeFileSync(at(`entries/${e.id}/index.html`), fill(shell, {TITLE: esc(e.t), TEXT: esc(e.d), URL: `${SITE}entries/${e.id}/`,
-    WAS: e.was ? ` data-was="${esc(e.was)}"` : '', FOOTER: footer, PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
+    WAS: e.was.length ? ` data-was="${esc(e.was.join(' '))}"` : '', FOOTER: footer, PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
 }
 mkdirSync(at('about/'), {recursive: true});
 writeFileSync(at('about/index.html'), `<!DOCTYPE html>
@@ -65,9 +65,9 @@ ${about}
 </body></html>
 `);
 // Send the address an entry had before it was retitled to its page
-for (const e of all) if (e.was) {
-  mkdirSync(at(`entries/${e.was}/`), {recursive: true});
-  writeFileSync(at(`entries/${e.was}/index.html`), `<!DOCTYPE html>\n<html lang="en"><meta charset="utf-8"><title>${esc(e.t)}</title><meta http-equiv="refresh" content="0;url=../${e.id}/"><link rel="canonical" href="${SITE}entries/${e.id}/"><a href="../${e.id}/">${esc(e.t)}</a></html>\n`);
+for (const e of all) for (const was of e.was) {
+  mkdirSync(at(`entries/${was}/`), {recursive: true});
+  writeFileSync(at(`entries/${was}/index.html`), `<!DOCTYPE html>\n<html lang="en"><meta charset="utf-8"><title>${esc(e.t)}</title><meta http-equiv="refresh" content="0;url=../${e.id}/"><link rel="canonical" href="${SITE}entries/${e.id}/"><a href="../${e.id}/">${esc(e.t)}</a></html>\n`);
 }
 writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', ...all.map(e => `entries/${e.id}/`)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built the main page, ${all.length} entry pages, the About page and dist/single.html`);
