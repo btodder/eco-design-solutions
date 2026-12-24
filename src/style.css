@@ -104,10 +104,11 @@ body{overflow-x:clip}
 main.page{touch-action:pan-y pinch-zoom}
 .turn{gap:12px;padding:16px max(16px,2.5vw)}.turn a,.turn a:last-child{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}.turn a:hover{border-color:var(--blue)}.turn small{color:var(--blue)}
 /* anything on its own that can be tapped looks like a button; links inside a sentence or a credit stay links */
-nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button,.before p>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
-nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
+nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button,.before p>a,.see>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
+nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover,.see>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
 nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}
 .crumb{gap:8px}.meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
+.see{margin:12px 0 0}.see>a{text-align:center}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
 .end span{margin-inline-end:auto}
 .end .up{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
