@@ -44,7 +44,7 @@ function draw(){
   $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
   $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:`All ${n} entries`;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);
-  marks();
+  marks();requestAnimationFrame(()=>place());
   $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark beside any entry to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
 }
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
@@ -69,6 +69,7 @@ function show(id){ // Section, material, entry or any other anchor
   const tag=/^tag-(.+)$/.exec(id),name=tag&&all.flatMap(e=>e.tags).find(t=>slug(t)===tag[1]);
   if(name){clear();st.tag=name;draw();results();return}
   if(/^section-\d$/.test(id))clear();
+  const sec=/^section-(\d)$/.exec(id);if(sec&&$('list').classList.contains('pics')){draw();toSection(+sec[1]);return}
   if(id)$(id)?.scrollIntoView();
 }
 const marks=()=>document.querySelectorAll('[data-keep]').forEach(b=>{const is=saved.has(b.dataset.keep);b.setAttribute('aria-pressed',is);b.querySelector('span').textContent=is?'Saved':'Save'});
@@ -85,10 +86,26 @@ $('fs').onchange=e=>{st.s=e.target.value===''?null:+e.target.value;draw();result
 $('fm').onchange=e=>{st.m=e.target.value||null;draw();results()};
 $('fav').onclick=()=>{st.fav=!st.fav;say('');draw();results()};
 $('clr').onclick=()=>{clear();results()};
-// Second view of the same list: pictures only. The choice is remembered
-const view=pics=>{$('list').classList.toggle('pics',pics);$('view').textContent=pics?'Show names and details':'Pictures only';try{localStorage.setItem('eco-view',pics?'pics':'')}catch{}};
+// Pictures view runs as one unbroken grid. A pill at the foot of the screen names the category on screen and jumps to another
+const jump=$('jump'),first=i=>all.find(e=>e.s===i&&e.ok!==false)?.el,under=()=>document.querySelector('.bar').offsetHeight;
+const toSection=i=>{const el=first(i);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-under()-6,behavior:'instant'});place()};
+function place(){
+  const list=$('list'),r=list.getBoundingClientRect(),top=under();
+  jump.hidden=!list.classList.contains('pics')||r.top>innerHeight*.7||r.bottom<top+120;
+  if(jump.hidden)return;
+  const shown=secs.map((s,i)=>i).filter(i=>first(i));let now=shown[0];
+  for(const i of shown)if(first(i).getBoundingClientRect().top<=top+24)now=i;
+  const key=shown.join();if(jump.dataset.key!==key){jump.dataset.key=key;jump.innerHTML=shown.map(i=>`<option value="${i}">${esc(secs[i].name)}</option>`).join('')}
+  jump.value=now;
+}
+jump.onchange=()=>toSection(+jump.value);
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+// Two views of the same list: pictures only, or with names and details. The choice is remembered
+const view=pics=>{$('list').classList.toggle('pics',pics);$('view').textContent=pics?'Show names and details':'Pictures only';try{localStorage.setItem('eco-view',pics?'pics':'details')}catch{}place()};
 $('view').onclick=()=>{view(!$('list').classList.contains('pics'));results()};
-try{if(localStorage.getItem('eco-view'))view(true)}catch{}
+// The site opens on the pictures unless the visitor chose names and details
+let chosen;try{chosen=localStorage.getItem('eco-view')}catch{}
+view(chosen!=='details');
 $('rnd').onclick=()=>{location.href=link(all[Math.floor(Math.random()*all.length)])};
 $('cp').onclick=async()=>{const t=all.filter(e=>saved.has(e.id)).map(e=>`${e.n}. ${e.t}. ${e.d}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied')}catch{say('Copying was blocked by the browser')}};
 document.addEventListener('click',ev=>{
@@ -102,7 +119,7 @@ document.addEventListener('click',ev=>{
 addEventListener('pageshow',e=>{if(e.persisted&&!store){saved=stored();draw()}});
 // Text moves when the web font arrives, so keep the linked section in place for a few seconds, unless the reader moves on
 if(/^#(section|entry)-/.test(location.hash)){
-  const o=new ResizeObserver(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})),stop=()=>o.disconnect();
+  const o=new ResizeObserver(()=>{const h=location.hash.slice(1),n=/^section-(\d)$/.exec(h);if(n&&$('list').classList.contains('pics'))toSection(+n[1]);else document.getElementById(h)?.scrollIntoView({behavior:'instant'})}),stop=()=>o.disconnect();
   o.observe($('list'));o.observe(document.body);setTimeout(stop,5000);
   for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,stop,{once:true,passive:true});
 }
