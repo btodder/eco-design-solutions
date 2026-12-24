@@ -18,7 +18,7 @@ all.forEach((e, i) => {
   if (!/^https:\/\//.test(e.src || '')) problems.push(`Entry ${e.n} needs a source, as an https link`);
   if (e.was && ids.has(e.was)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${e.was}`);
   if (e.ph) {
-    for (const k of ['file', 'shows', 'by', 'license', 'page']) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
+    for (const k of ['file', 'shows', 'by', 'page', ...e.ph.maker ? [] : ['license']]) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
     for (const d of ['images/', 'images/small/']) if (!existsSync(at(d + e.ph.file))) problems.push(`Missing file: ${d}${e.ph.file}`);
   }
   if (e.buy) {

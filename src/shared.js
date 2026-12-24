@@ -61,8 +61,9 @@ function related(e,all){
   return [...new Set([...o.filter(x=>x.m===e.m&&x.s===e.s),...o.filter(x=>x.m===e.m),...o.filter(x=>x.s===e.s)])].slice(0,6);
 }
 // base: address of the folder that holds images/. thumb: whether small copies exist there (the one-file copy has only the full size)
-const img=(e,base,thumb,alt='')=>e.ph?`<img class="${e.ph.cut?'cut':'shot'}" src="${base}images/${thumb?'small/':''}${e.ph.file}" alt="${esc(alt)}" loading="lazy" decoding="async">`:'';
-const credit=p=>`${esc(p.shows)}. ${p.cut?'Background removed. ':''}Photo: ${esc(p.by)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${p.licenseUrl?`<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)}`;
+const img=(e,base,thumb,alt='')=>e.ph?`<img class="${e.ph.cut||e.ph.studio?'cut':'shot'}" src="${base}images/${thumb?'small/':''}${e.ph.file}" alt="${esc(alt)}" loading="lazy" decoding="async">`:'';
+// Openly licensed photos name their license. A maker's own photo names the maker and links the page it was taken from
+const credit=p=>{const to=t=>`<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t)}</a>`;return `${esc(p.shows)}. ${p.cut?'Background removed. ':''}Photo: ${esc(p.by)}, ${p.maker?`from ${to(new URL(p.page).hostname.replace(/^www\./,''))}`:`${to('Wikimedia Commons')}, ${p.licenseUrl?`<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)}`}`};
 // The words on a purchase link. item is set when the shop sells an example of the entry, not the exact thing named
 const buyText=b=>b.quote?`Get a quote from ${b.seller}`:b.item?`Buy an example at ${b.seller}`:`Buy at ${b.seller}`;
 const buyNote=b=>[b.item&&`The shop link goes to one example: ${b.item}.`,b.note].filter(Boolean).join(' ');

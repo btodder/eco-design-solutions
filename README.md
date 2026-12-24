@@ -36,7 +36,7 @@ The build checks the data (numbering, repeated titles, unknown materials, source
 - `detail` (optional): a sentence or two of extra facts from the source, shown on the entry's page.
 - `source`: an https link, shown as "Source".
 - `buy` (optional): where to buy it. `url` (https, without tracking codes) and `seller` are required. Add `item` when the shop sells an example of the entry instead of the exact thing, `note` for anything a buyer should know, and `"quote": true` when there is no price or online checkout.
-- `photo` (optional): `file` (in `images/`, with a smaller copy in `images/small/`), `shows`, `by`, `license`, `licenseUrl` and `page`. Use only photos whose license allows reuse. In `shows`, say so when the photo is a raw material or a similar item. The photos keep their own licenses, given with each one.
+- `photo` (optional): `file` (in `images/`, with a smaller copy in `images/small/`), `shows`, `by`, `license`, `licenseUrl` and `page`. Use photos whose license allows reuse, or a maker's own photo of the item with `maker: true` (no license fields; `by` names the maker and `page` is where it came from). In `shows`, say so when the photo is a raw material or a similar item. Licensed photos keep their own licenses, given with each one. Makers' photos remain the makers' property.
 - `formerId` (optional): the link name an entry had before it was retitled. It keeps old links and saved entries working. Links are the title in lower case with hyphens.
 
 ## Good to know
