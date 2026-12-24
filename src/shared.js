@@ -4,7 +4,7 @@ wood:['Wood','#b98352'],bamboo:['Bamboo','#d3bd6a'],cork:['Cork','#c4915a'],plan
 seaweed:['Seaweed and algae','#1f7a68'],paper:['Paper and pulp','#d9c3a0'],textiles:['Textiles','#4a6795'],plastics:['Plastics and polymers','#e4e9ea'],rubber:['Rubber','#4b4d50'],
 metal:['Metal','#a3adb3'],glass:['Glass and ceramics','#a9d8cf'],earth:['Earth, stone and concrete','#b5674a'],energy:['Power and energy','#22408c'],systems:['Systems and methods','#ff8a3d']};
 // One per section, in data order: the entry whose picture stands for the section at the top of the page
-const LOOK=[4,74,81,114,136,176,189];
+const LOOK=[2,74,81,114,135,156,189];
 // General notes per material, shown on every entry page. Keep these to well-established facts and questions, never claims about one product
 const NOTES={
 wood:['Wood holds the carbon its tree took up for as long as the piece stays in use. How the forest was managed, and how the wood was glued and finished, decide much of the rest.','Is it reclaimed, or certified to a standard such as FSC or PEFC?','Which glues, coatings or preservatives were used?','Can it be repaired, refinished or taken apart?'],
