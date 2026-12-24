@@ -86,10 +86,11 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 24px;padding-top:18px;bo
 .top .btn[aria-pressed=true]{background:var(--ink)}.top .btn[aria-pressed=true] svg{fill:currentColor}
 .top .btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px currentColor}.top .btn[data-keep]{background:var(--fill);color:var(--ink)}.top .btn[data-keep][aria-pressed=true]{background:var(--ink);color:#fff}
 .shop{font-size:14px;color:var(--dim);margin:12px 0 0}
-.know{background:var(--fill);padding-block:clamp(16px,2.5vw,28px) clamp(32px,4.5vw,48px)}
-.know summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;list-style:none}.know summary::-webkit-details-marker{display:none}
-.know summary:hover{border-color:var(--blue);background:#f0f6fd}.know summary h2{margin:0}
-.know summary svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}.know details[open] summary svg{rotate:180deg}
+.gone{margin:0 0 14px;font-size:17px}
+.know{background:var(--fill);padding-block:clamp(16px,2.5vw,28px) 12px}
+.in>details>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;list-style:none}.in>details>summary::-webkit-details-marker{display:none}
+.in>details>summary:hover{border-color:var(--blue);background:#f0f6fd}.in>details>summary h2{margin:0}
+.in>details>summary svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}.in>details[open]>summary svg{rotate:180deg}
 .page h2{font-size:clamp(24px,2.6vw,32px)}
 .know p,.know li{max-width:36em}.know a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}.know a:hover{text-decoration:underline}
 .know ul{list-style:none;margin:14px 0 0;padding:0}.know li{padding-block:12px;border-top:1px solid var(--line);max-width:none}
@@ -145,7 +146,7 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 <script type="application/json" id="data">
 [{"name":"Furniture & Interior Design","entries":[{"n":1,"material":"plastics","title":"The 3D-printed ECHO Chair by ZHA for Nagami","text":"By 3D-printing with recycled plastics, Nagami has created a new ecosystem for architecture and design, recovering what others have left behind, transforming waste into design, ready for a new life.","detail":"The chair is printed in PETG made from recycled industrial waste, including medical plastic.","source":"https://www.dezeen.com/2026/07/17/echo-chair-3d-printed-zha-nagami/","photo":{"file":"the-3d-printed-echo-chair-by-zha-for-nagami.jpg","shows":"The 3D-printed ECHO Chair in grey, standing on a white terrace","by":"Nagami (photo courtesy of Maria Docam Studio)","page":"https://www.zha.com/projects/products/echo-chair","maker":true}},
 {"n":2,"material":"plastics","title":"Emeco 111 Navy Chair","text":"Molded from at least 111 recycled Coca-Cola bottles blended with glass fiber and pigment, this chair diverts plastic from landfills.","detail":"Each chair starts as about 6 kg of plastic pellets. It copies the shape of Emeco's aluminum 1006 Navy Chair, first built for US Navy ships in World War II.","source":"https://en.wikipedia.org/wiki/111_Navy_Chair","buy":{"url":"https://www.emeco.net/products/111-navy-chair-red","seller":"Emeco"},"photo":{"file":"emeco-111-navy-chair.jpg","shows":"Emeco 111 Navy Chairs in a café","by":"Wicker Paradise","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","page":"https://commons.wikimedia.org/wiki/File:Emeco_111_Navy_Chairs.jpg"}},
-{"n":3,"material":"plastics","title":"Pentatonic AirTool Chair","text":"Built from recycled bottles, cans, and other consumer waste, demonstrating closed-loop manufacturing where every component can be recycled again.","detail":"The molded parts fit together without glue, paint or tools, which makes the chair easier to take apart again.","source":"https://www.architectmagazine.com/technology/this-furniture-is-made-from-trash_o","photo":{"file":"pentatonic-airtool-chair.jpg","shows":"A Pentatonic AirTool chair beside a heap of shredded waste plastic","by":"Pentatonic","page":"https://www.architectmagazine.com/technology/this-furniture-is-made-from-trash_o/","maker":true}},
+{"n":3,"material":"plastics","title":"Pentatonic AirTool Chair","tags":["Discontinued"],"text":"Built from recycled bottles, cans, and other consumer waste, demonstrating closed-loop manufacturing where every component could be recycled again. These chairs have been discontinued.","detail":"The molded parts fit together without glue, paint or tools, which made the chair easier to take apart again.","source":"https://www.architectmagazine.com/technology/this-furniture-is-made-from-trash_o","photo":{"file":"pentatonic-airtool-chair.jpg","shows":"A Pentatonic AirTool chair beside a heap of shredded waste plastic","by":"Pentatonic","page":"https://www.architectmagazine.com/technology/this-furniture-is-made-from-trash_o/","maker":true}},
 {"n":4,"material":"mycelium","title":"Ecovative Mycelium Furniture","text":"Unveiled with bioMASON in 2016, these stools and table legs were grown by letting mushroom roots bind woodchips or hemp fibers, then paired with biocement tabletops.","source":"https://www.popsci.com/furniture-made-from-mushrooms-could-be-in-your-future/","photo":{"file":"ecovative-mycelium-furniture.jpg","shows":"A table and stools from the Ecovative and bioMASON mycelium furniture line","by":"Popular Science","page":"https://www.popsci.com/furniture-made-from-mushrooms-could-be-in-your-future/","maker":true}},
 {"n":5,"material":"plastics","title":"Humanscale Smart Ocean Chair","text":"Made with recycled fishing nets collected through Bureo's Net Positiva program in Chilean coastal communities, preventing ghost gear from polluting marine ecosystems.","detail":"Humanscale says each chair uses almost two pounds of recycled fishing net.","source":"https://www.humanscale.com/blog/smart-ocean-is-reducing-plastic-pollution-one-chair-time","buy":{"url":"https://shop.humanscale.com/products/smart-ocean-task-chair","seller":"Humanscale"},"photo":{"file":"humanscale-smart-ocean-chair.jpg","shows":"The Smart Ocean task chair with a black mesh back and blue seat","by":"Humanscale","page":"https://www.humanscale.com/products/seating/smart-ocean-task-office-chair/custom","maker":true}},
 {"n":6,"material":"plastics","title":"IKEA ODGER Chair","text":"Injection-molded from a composite of wood fiber and recycled polypropylene, reducing reliance on virgin plastic.","detail":"The mix is up to 30% wood and 70% recycled plastic. Swedish studio Form Us With Love designed the chair, which came out in 2017.","source":"https://www.gessato.com/eco-friendly-chairs-odger-ikea/","buy":{"url":"https://www.ikea.com/us/en/p/odger-chair-white-beige-60359996/","seller":"IKEA"},"photo":{"file":"ikea-odger-chair.jpg","shows":"The IKEA ODGER chair in white and beige","by":"IKEA","page":"https://www.ikea.com/us/en/p/odger-chair-white-beige-60359996/","maker":true,"cut":false,"studio":true}},
@@ -418,9 +419,9 @@ function entryPage(e,all,home,link){
   return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
 <h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>Tag</dt>${e.tags.map(t=>`<dd><a href="${home}#tag-${slug(t)}">${esc(t)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd>${e.also?`<dd><a href="${esc(e.also)}" target="_blank" rel="noopener">${esc(new URL(e.also).hostname.replace('www.',''))}</a></dd>`:''}</div>`:''}</dl>
-<div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}<p class="see"><a href="${home}#material-${e.m}">${e.m==='energy'?'See all power and energy entries':e.m==='systems'?'See all entries about systems and methods':'See all entries with '+mat.toLowerCase()}</a></p></div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
+${e.tags.includes('Discontinued')?'<p class="gone"><b>Discontinued.</b> No longer sold.</p>':''}<div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}<p class="see"><a href="${home}#material-${e.m}">${e.m==='energy'?'See all power and energy entries':e.m==='systems'?'See all entries about systems and methods':'See all entries with '+mat.toLowerCase()}</a></p></div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
 <section class="know"><div class="in"><details><summary><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p></details></div></section>
-<section class="more"><div class="in"><h2>Related entries</h2><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}>${img(x,home,!!home)}</i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></div></section>
+<section class="more"><div class="in"><details><summary><h2>Related entries</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}>${img(x,home,!!home)}</i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></details></div></section>
 <nav class="turn" aria-label="Previous and next entry">${[[prev,'Previous'],[next,'Next']].map(([x,w])=>`<a href="${link(x)}" ><small>${w}</small><b>${esc(x.t)}</b></a>`).join('')}</nav></main>`;
 }
 async function copyLink(b){
@@ -484,7 +485,7 @@ const common=i=>{const c={};all.forEach(e=>{if(e.s===i&&e.m!=='systems')c[e.m]=(
 $('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" ><div class="in"><header><div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.tags.map(t=>`<a href="#tag-${slug(t)}">${esc(t)}</a>`).join('')}${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
 for(const e of all){e.el=$('entry-'+e.n);e.ti=e.el.querySelector('h3 span');e.tx=e.el.querySelector('p');e.sv=e.el.querySelector('.save')}
 
-const st={q:'',s:null,m:null,fav:false};let saved=new Set(),store=null,drawn=null;
+const st={q:'',s:null,m:null,fav:false,tag:null};let saved=new Set(),store=null,drawn=null;
 const KEY='eco-saved';const stored=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(cur).filter(i=>byId.has(i)))}catch{return new Set()}};saved=stored();
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify([...saved]))}catch{}};
 function hl(el,text,words){
@@ -496,7 +497,7 @@ const options=(el,first,rows,value)=>{el.innerHTML=`<option value="">${first}</o
 function draw(){
   const words=fold(st.q).split(/\s+/).filter(Boolean),wk=words.join(' '),cm={},cs={},perSec={};let n=0;
   for(const e of all){
-    const base=words.every(w=>e.k.includes(w))&&(!st.fav||saved.has(e.id)),inS=st.s===null||e.s===st.s,inM=!st.m||e.m===st.m;
+    const base=words.every(w=>e.k.includes(w))&&(!st.fav||saved.has(e.id))&&(!st.tag||e.tags.includes(st.tag)),inS=st.s===null||e.s===st.s,inM=!st.m||e.m===st.m;
     if(base&&inS)cm[e.m]=(cm[e.m]||0)+1;if(base&&inM)cs[e.s]=(cs[e.s]||0)+1;
     e.ok=base&&inS&&inM;if(e.ok){n++;perSec[e.s]=1}
     e.el.hidden=!e.ok;
@@ -504,18 +505,18 @@ function draw(){
     const is=saved.has(e.id);e.sv.setAttribute('aria-pressed',is);e.sv.setAttribute('aria-label',(is?'Remove from saved: ':'Save ')+e.t);
   }
   drawn=wk;
-  const f=!!(st.q||st.s!==null||st.m||st.fav);
-  document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav)});
+  const f=!!(st.q||st.s!==null||st.m||st.fav||st.tag);
+  document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav||st.tag)});
   options($('fs'),'Section',secs.map((s,i)=>[i,s.name,cs[i]||0]),st.s);
   options($('fm'),'Material',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
   $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
-  $('n').textContent=f?`${n} of ${all.length} entries`:`All ${n} entries`;
+  $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:`All ${n} entries`;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);
   marks();
   $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark beside any entry to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
 }
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
-function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false});$('q').value='';draw()}
+function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false,tag:null});$('q').value='';draw()}
 let back=0,from='';
 const STRIP='<header class="strip"><div class="in">'+document.querySelector('#home nav').outerHTML+'</div></header>';
 function show(id){ // Section, material, entry or any other anchor
@@ -534,7 +535,7 @@ function show(id){ // Section, material, entry or any other anchor
   const m=/^material-(\w+)$/.exec(id);
   if(m&&m[1] in MATS){clear();st.m=m[1];draw();results();return}
   const tag=/^tag-(.+)$/.exec(id),name=tag&&all.flatMap(e=>e.tags).find(t=>slug(t)===tag[1]);
-  if(name){clear();st.q=name;$('q').value=name;draw();results();return}
+  if(name){clear();st.tag=name;draw();results();return}
   if(/^section-\d$/.test(id))clear();
   if(id)$(id)?.scrollIntoView();
 }

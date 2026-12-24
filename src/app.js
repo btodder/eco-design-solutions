@@ -15,7 +15,7 @@ const common=i=>{const c={};all.forEach(e=>{if(e.s===i&&e.m!=='systems')c[e.m]=(
 $('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" ><div class="in"><header><div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.tags.map(t=>`<a href="#tag-${slug(t)}">${esc(t)}</a>`).join('')}${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
 for(const e of all){e.el=$('entry-'+e.n);e.ti=e.el.querySelector('h3 span');e.tx=e.el.querySelector('p');e.sv=e.el.querySelector('.save')}
 
-const st={q:'',s:null,m:null,fav:false};let saved=new Set(),store=null,drawn=null;
+const st={q:'',s:null,m:null,fav:false,tag:null};let saved=new Set(),store=null,drawn=null;
 const KEY='eco-saved';const stored=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(cur).filter(i=>byId.has(i)))}catch{return new Set()}};saved=stored();
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify([...saved]))}catch{}};
 function hl(el,text,words){
@@ -27,7 +27,7 @@ const options=(el,first,rows,value)=>{el.innerHTML=`<option value="">${first}</o
 function draw(){
   const words=fold(st.q).split(/\s+/).filter(Boolean),wk=words.join(' '),cm={},cs={},perSec={};let n=0;
   for(const e of all){
-    const base=words.every(w=>e.k.includes(w))&&(!st.fav||saved.has(e.id)),inS=st.s===null||e.s===st.s,inM=!st.m||e.m===st.m;
+    const base=words.every(w=>e.k.includes(w))&&(!st.fav||saved.has(e.id))&&(!st.tag||e.tags.includes(st.tag)),inS=st.s===null||e.s===st.s,inM=!st.m||e.m===st.m;
     if(base&&inS)cm[e.m]=(cm[e.m]||0)+1;if(base&&inM)cs[e.s]=(cs[e.s]||0)+1;
     e.ok=base&&inS&&inM;if(e.ok){n++;perSec[e.s]=1}
     e.el.hidden=!e.ok;
@@ -35,18 +35,18 @@ function draw(){
     const is=saved.has(e.id);e.sv.setAttribute('aria-pressed',is);e.sv.setAttribute('aria-label',(is?'Remove from saved: ':'Save ')+e.t);
   }
   drawn=wk;
-  const f=!!(st.q||st.s!==null||st.m||st.fav);
-  document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav)});
+  const f=!!(st.q||st.s!==null||st.m||st.fav||st.tag);
+  document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav||st.tag)});
   options($('fs'),'Section',secs.map((s,i)=>[i,s.name,cs[i]||0]),st.s);
   options($('fm'),'Material',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
   $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
-  $('n').textContent=f?`${n} of ${all.length} entries`:`All ${n} entries`;
+  $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:`All ${n} entries`;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);
   marks();
   $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark beside any entry to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
 }
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
-function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false});$('q').value='';draw()}
+function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false,tag:null});$('q').value='';draw()}
 let back=0,from='';
 const STRIP='<header class="strip"><div class="in">'+document.querySelector('#home nav').outerHTML+'</div></header>';
 function show(id){ // Section, material, entry or any other anchor
@@ -65,7 +65,7 @@ function show(id){ // Section, material, entry or any other anchor
   const m=/^material-(\w+)$/.exec(id);
   if(m&&m[1] in MATS){clear();st.m=m[1];draw();results();return}
   const tag=/^tag-(.+)$/.exec(id),name=tag&&all.flatMap(e=>e.tags).find(t=>slug(t)===tag[1]);
-  if(name){clear();st.q=name;$('q').value=name;draw();results();return}
+  if(name){clear();st.tag=name;draw();results();return}
   if(/^section-\d$/.test(id))clear();
   if(id)$(id)?.scrollIntoView();
 }
