@@ -33,7 +33,7 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 const fill = (text, parts) => text.replace(/@@(\w+)@@/g, (_, k) => parts[k]);
 const template = read('src/template.html'), style = read('src/style.css'), copy = read('src/copy.js');
-const page = pages => fill(template, {STYLE: style, SCENE: read('src/scene.svg'),
+const page = pages => fill(template, {STYLE: style,
   APP: [`const PAGES=${pages};`, shared, copy, read('src/app.js')].join('\n'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c').replace(/\},\{/g, '},\n{')}) + '\n';
 mkdirSync(at('dist/'), {recursive: true});

@@ -3,15 +3,8 @@ const MATS={
 wood:['Wood','#b98352'],bamboo:['Bamboo','#d3bd6a'],cork:['Cork','#c4915a'],plants:['Plants and crop waste','#7f9a45'],mycelium:['Mycelium','#e9dfcb'],
 seaweed:['Seaweed and algae','#1f7a68'],paper:['Paper and pulp','#d9c3a0'],textiles:['Textiles','#4a6795'],plastics:['Plastics and polymers','#e4e9ea'],rubber:['Rubber','#4b4d50'],
 metal:['Metal','#a3adb3'],glass:['Glass and ceramics','#a9d8cf'],earth:['Earth, stone and concrete','#b5674a'],energy:['Power and energy','#22408c'],systems:['Systems and methods','#ff8a3d']};
-// One per section, in data order: label position on the picture (%), the part of it used as an icon, ground colour, text colour
-const LOOK=[
-{x:42,y:89,crop:'520 235 180 180',bg:'light-dark(#f3c3ad,#40221a)'},
-{x:47.5,y:9,crop:'455 20 530 410',bg:'light-dark(#f5da7d,#3a2f0f)'},
-{x:72,y:89,crop:'955 265 185 165',bg:'light-dark(#dcc7a3,#32291b)'},
-{x:22.5,y:89,crop:'270 215 225 185',bg:'light-dark(#b9cbf0,#1c2a49)'},
-{x:88.3,y:89,crop:'1145 230 260 210',bg:'light-dark(#c5dd9a,#24361a)'},
-{x:58.6,y:89,crop:'760 225 155 175',bg:'light-dark(#a6dccf,#12382f)'},
-{x:91,y:24,crop:'535 70 340 160',bg:'light-dark(#1f3a85,#14265c)',ink:'#f3f6ff'}];
+// One per section, in data order: the entry whose picture stands for the section at the top of the page
+const LOOK=[5,67,81,114,136,176,189];
 // General notes per material, shown on every entry page. Keep these to well-established facts and questions, never claims about one product
 const NOTES={
 wood:['Wood holds the carbon its tree took up for as long as the piece stays in use. How the forest was managed, and how the wood was glued and finished, decide much of the rest.','Is it reclaimed, or certified to a standard such as FSC or PEFC?','Which glues, coatings or preservatives were used?','Can it be repaired, refinished or taken apart?'],
@@ -68,19 +61,19 @@ function related(e,all){
   return [...new Set([...o.filter(x=>x.m===e.m&&x.s===e.s),...o.filter(x=>x.m===e.m),...o.filter(x=>x.s===e.s)])].slice(0,6);
 }
 // base: address of the folder that holds images/. thumb: whether small copies exist there (the one-file copy has only the full size)
-const img=(e,base,thumb,alt='')=>e.ph?`<img src="${base}images/${thumb?'small/':''}${e.ph.file}" alt="${esc(alt)}" loading="lazy" decoding="async">`:'';
-const credit=p=>`${esc(p.shows)}. Photo: ${esc(p.by)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${p.licenseUrl?`<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)}`;
+const img=(e,base,thumb,alt='')=>e.ph?`<img class="${e.ph.cut?'cut':'shot'}" src="${base}images/${thumb?'small/':''}${e.ph.file}" alt="${esc(alt)}" loading="lazy" decoding="async">`:'';
+const credit=p=>`${esc(p.shows)}. ${p.cut?'Background removed. ':''}Photo: ${esc(p.by)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${p.licenseUrl?`<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)}`;
 // The words on a purchase link. item is set when the shop sells an example of the entry, not the exact thing named
 const buyText=b=>b.quote?`Get a quote from ${b.seller}`:b.item?`Buy an example at ${b.seller}`:`Buy at ${b.seller}`;
 const buyNote=b=>[b.item&&`The shop link goes to one example: ${b.item}.`,b.note].filter(Boolean).join(' ');
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
-  const [note,...ask]=NOTES[e.m],mat=MATS[e.m][0],L=LOOK[e.s],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0],same=all.filter(x=>x.m===e.m).length;
-  return `<main class="page"><div class="top" style="--sb:${L.bg};${L.ink?`--si:${L.ink}`:''}"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
+  const [note,...ask]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0],same=all.filter(x=>x.m===e.m).length;
+  return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
 <h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd></div>`:''}</dl>
 <div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}</div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
 <section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p><p><a href="${home}#material-${e.m}">See all ${same} entries in this group</a></p></div><div><h2>Before you specify it</h2><ul>${ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></section>
 <section class="more"><div class="in"><h2>Related entries</h2><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}>${img(x,home,!!home)}</i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></div></section>
-<nav class="turn" aria-label="Previous and next entry">${[[prev,'Previous'],[next,'Next']].map(([x,w])=>`<a href="${link(x)}" style="--sb:${LOOK[x.s].bg};${LOOK[x.s].ink?`--si:${LOOK[x.s].ink}`:''}"><small>${w}</small><b>${esc(x.t)}</b></a>`).join('')}</nav></main>`;
+<nav class="turn" aria-label="Previous and next entry">${[[prev,'Previous'],[next,'Next']].map(([x,w])=>`<a href="${link(x)}" ><small>${w}</small><b>${esc(x.t)}</b></a>`).join('')}</nav></main>`;
 }

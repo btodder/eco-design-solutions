@@ -13,7 +13,7 @@ It is plain HTML, so any static host can serve it. To try it on your computer, r
 | To change | Edit |
 |---|---|
 | An entry | `data/entries.json` |
-| The picture at the top | `src/scene.svg` |
+| Which entry pictures each section at the top | `LOOK` in `src/shared.js` |
 | Colours and layout | `src/style.css` |
 | Text of the main page and footer | `src/template.html` |
 | Entry page layout, material notes and questions, material patterns | `src/shared.js` |

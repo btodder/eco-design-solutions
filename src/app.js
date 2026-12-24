@@ -1,11 +1,6 @@
 // The main page. PAGES, src/shared.js and src/copy.js come before this in the built file
 const $=i=>document.getElementById(i);
 for(const k in MATS)document.documentElement.style.setProperty('--i-'+k,tileUrl(k));
-const defs=document.querySelector('.scene defs');
-defs.innerHTML+=Object.keys(MATS).map(k=>`<pattern id="p${k}" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(${k==='earth'?1:.5})">${tiles[k]}</pattern>`).join('')
-+`<pattern id="pshingle" width="30" height="24" patternUnits="userSpaceOnUse"><path fill="#b9583a" d="M0 0h29v11H0zM15 12h15v11H15zM0 12h14v11H0z"/><path fill="#7d3420" d="M0 10h30v2H0zM0 22h30v2H0z"/></pattern>`;
-document.querySelector('.scene').id='scene';
-
 const secs=JSON.parse($('data').textContent),all=flatten(secs);
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0]].join(' '));
@@ -14,13 +9,10 @@ const link=e=>PAGES?`entries/${e.id}/`:'#'+e.id;
 // Renamed entries keep their old links and saves
 const byId=new Map(all.map(e=>[e.id,e])),now=new Map(all.filter(e=>e.was).map(e=>[e.was,e.id])),cur=i=>now.get(i)||i;
 
-const icon=i=>`<svg viewBox="${LOOK[i].crop}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-art"/></svg>`;
-{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='scene-art';const v=$('scene');g.append(...[...v.children].filter(c=>c.tagName!=='defs'));v.append(g)}
-$('pins').innerHTML=secs.map((s,i)=>`<a class="pin" href="#section-${i}" style="left:${LOOK[i].x}%;top:${LOOK[i].y}%">${esc(s.name)} <b>${s.entries.length}</b></a>`).join('');
-$('index').innerHTML=secs.map((s,i)=>`<a href="#section-${i}">${icon(i)}${esc(s.name)}</a>`).join('');
+$('index').innerHTML=secs.map((s,i)=>{const e=all[LOOK[i]-1];return`<a href="#section-${i}"><i ${sw(e.m,e.n)}>${img(e,'',PAGES)}</i>${esc(s.name)}</a>`}).join('');
 $('mats').innerHTML=Object.keys(MATS).map(m=>`<button data-m="${m}" aria-pressed="false"><i ${sw(m)}></i>${MATS[m][0]}<small>${all.filter(e=>e.m===m).length} entries</small></button>`).join('');
 const common=i=>{const c={};all.forEach(e=>{if(e.s===i&&e.m!=='systems')c[e.m]=(c[e.m]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).map(m=>MATS[m][0].toLowerCase())};
-$('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" style="--sb:${LOOK[i].bg};${LOOK[i].ink?`--si:${LOOK[i].ink};--mark:#a8480c`:''}"><div class="in"><header>${icon(i)}<div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
+$('list').innerHTML=secs.map((s,i)=>{const c=common(i);return`<section class="sec" id="section-${i}" data-sec="${i}" ><div class="in"><header><div><h2>${esc(s.name)}</h2><p>${s.entries.length} entries, ${c.length>1?`most often in ${c.slice(0,-1).join(', ')} and ${c.at(-1)}`:`nearly all in ${c[0]}`}.</p></div></header><div class="grid">${all.filter(e=>e.s===i).map(e=>`<article id="entry-${e.n}"><div ${sw(e.m,e.n)}>${img(e,'',PAGES)}</div><div><h3><a href="${link(e)}"><i>${e.n}</i> <span></span></a></h3><p></p><div class="meta"><button data-m="${e.m}">${MATS[e.m][0]}</button>${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">Source</a>`:''}${e.buy?`<a href="${esc(e.buy.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText(e.buy)+': '+e.t)}">${e.buy.quote?'Get a quote':'Buy'}</a>`:''}</div></div><button class="save" data-save="${e.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`).join('')}</div></div></section>`}).join('');
 for(const e of all){e.el=$('entry-'+e.n);e.ti=e.el.querySelector('h3 span');e.tx=e.el.querySelector('p');e.sv=e.el.querySelector('.save')}
 
 const st={q:'',s:null,m:null,fav:false};let saved=new Set(),store=null,drawn=null;
@@ -56,7 +48,7 @@ function draw(){
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
 function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false});$('q').value='';draw()}
 let back=0,from='';
-const STRIP='<header class="strip"><div class="in">'+document.querySelector('.hero nav').outerHTML+'</div></header>';
+const STRIP='<header class="strip"><div class="in">'+document.querySelector('#home nav').outerHTML+'</div></header>';
 function show(id){ // Section, material, entry or any other anchor
   const e=byId.get(cur(id));
   if(e&&PAGES){location.replace(link(e));return}
