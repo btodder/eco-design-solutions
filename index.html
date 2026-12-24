@@ -87,7 +87,6 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 24px;padding-top:18px;bo
 .top .btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px currentColor}.top .btn[data-keep]{background:var(--fill);color:var(--ink)}.top .btn[data-keep][aria-pressed=true]{background:var(--ink);color:#fff}
 .shop{font-size:14px;color:var(--dim);margin:12px 0 0}
 .know{background:var(--fill);padding-block:clamp(32px,4.5vw,64px)}
-.know .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,96px)}
 .page h2{font-size:clamp(24px,2.6vw,32px)}
 .know p,.know li{max-width:36em}.know a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}.know a:hover{text-decoration:underline}
 .know ul{list-style:none;margin:14px 0 0;padding:0}.know li{padding-block:12px;border-top:1px solid var(--line);max-width:none}
@@ -103,12 +102,15 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
+.before h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+html:has(body>.before,#page:not([hidden]) .before){scroll-padding-top:0}
+.before .cols>div{display:flex;flex-direction:column;scroll-margin-top:16px}.before ul{list-style:none;margin:0 0 12px;padding:0}.before li{padding-block:10px;border-top:1px solid var(--line)}.before .cols p{margin-top:auto}
 body{overflow-x:clip}
 main.page{touch-action:pan-y pinch-zoom}
 .turn{gap:12px;padding:16px max(16px,2.5vw)}.turn a,.turn a:last-child{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}.turn a:hover{border-color:var(--blue)}.turn small{color:var(--blue)}
 /* anything on its own that can be tapped looks like a button; links inside a sentence or a credit stay links */
-nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
-nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
+nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button,.before p>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
+nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
 nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}
 .crumb{gap:8px}.meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
@@ -118,14 +120,14 @@ nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-c
 @media(max-width:940px){.index{display:flex;overflow-x:auto;gap:14px}.index a{flex:0 0 100px}
 .tools{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:1/-1}.tools>*{padding-inline:14px}html{scroll-padding-top:128px}
 .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.top,.know .in{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}
 nav{gap:0 8px}.logo{width:100%;min-height:44px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{border-radius:16px}article>div:not(.sw){padding:2px 10px 8px}h3{font-size:15px}article p{display:none}.meta{font-size:13px;gap:6px}.meta>a,.meta>button{padding:4px 10px}.save{top:4px;right:4px;width:40px;height:40px}
 .tools select{padding-inline:12px 24px;background-position:right 13px center,right 8px center}.end a{margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style></head><body>
 <div id="home">
-<div class="hero" id="top"><div class="in"><nav aria-label="Main"><a class="logo" href="#top">Eco-conscious design</a><a href="#materials">Materials</a><a href="#list">All entries</a><a href="about/">About</a></nav>
+<div class="hero" id="top"><div class="in"><nav aria-label="Main"><a class="logo" href="#top">Eco-conscious design</a><a href="#materials">Materials</a><a href="#list">All entries</a><a href="about/">About</a><a href="before/">Before you specify</a></nav>
 <div class="lead"><h1>Design that treads lightly.</h1><p>196 eco-conscious products, materials, buildings and ideas.</p><button class="btn" id="rnd">Show me one at random</button></div>
 <div class="index" id="index"></div></div></div>
 <div class="bar"><div class="in tools"><input id="q" type="search" placeholder="Search names, materials, ideas" aria-label="Search the list" autocomplete="off"><select id="fs" aria-label="Section"></select><select id="fm" aria-label="Material"></select><button id="fav" aria-pressed="false">Saved: 0</button></div></div>
@@ -344,7 +346,7 @@ seaweed:['Seaweed and algae','#1f7a68'],paper:['Paper and pulp','#d9c3a0'],texti
 metal:['Metal','#a3adb3'],glass:['Glass and ceramics','#a9d8cf'],earth:['Earth, stone and concrete','#b5674a'],energy:['Power and energy','#22408c'],systems:['Systems and methods','#ff8a3d']};
 // One per section, in data order: the entry whose picture stands for the section at the top of the page
 const LOOK=[2,74,80,113,134,155,188];
-// General notes per material, shown on every entry page. Keep these to well-established facts and questions, never claims about one product
+// General notes per material: the first line shows on every entry page, the questions on the "Before you specify" page. Keep these to well-established facts and questions, never claims about one product
 const NOTES={
 wood:['Wood holds the carbon its tree took up for as long as the piece stays in use. How the forest was managed, and how the wood was glued and finished, decide much of the rest.','Is it reclaimed, or certified to a standard such as FSC or PEFC?','Which glues, coatings or preservatives were used?','Can it be repaired, refinished or taken apart?'],
 bamboo:['Bamboo is a grass that regrows from its roots after cutting. Most bamboo boards are thin strips or fibers bonded with resin, so the resin matters as much as the plant.','Which resin holds it together, and what are its formaldehyde emissions?','Where was it grown, and how far did it travel?','Is it treated for damp or outdoor use, and with what?'],
@@ -406,14 +408,16 @@ const credit=p=>{const to=t=>`<a href="${esc(p.page)}" target="_blank" rel="noop
 // The words on a purchase link. item is set when the shop sells an example of the entry, not the exact thing named
 const buyText=b=>b.quote?`Get a quote from ${b.seller}`:b.item?`Buy an example at ${b.seller}`:`Buy at ${b.seller}`;
 const buyNote=b=>[b.item&&`The shop link goes to one example: ${b.item}.`,b.note].filter(Boolean).join(' ');
+// The questions to ask before specifying, one block per material. home: address of the main page
+const beforePage=home=>`<section class="about before"><div class="in"><h1>Before you specify it</h1><p class="intro">Questions to ask a maker or supplier, by material.</p><p class="jump">${Object.keys(MATS).map(m=>`<a href="#before-${m}">${MATS[m][0]}</a>`).join('')}</p><div class="cols">${Object.keys(MATS).map(m=>`<div id="before-${m}"><h3>${MATS[m][0]}</h3><ul>${NOTES[m].slice(1).map(q=>`<li>${q}</li>`).join('')}</ul><p><a href="${home}#material-${m}">${m==='energy'?'See all power and energy entries':m==='systems'?'See all entries about systems and methods':'See all entries with '+MATS[m][0].toLowerCase()}</a></p></div>`).join('')}</div></div></section>`;
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
-  const [note,...ask]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
+  const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
   return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
 <h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <dl><div><dt>Entry</dt><dd>${e.n} of ${all.length}</dd></div><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>Tag</dt>${e.tags.map(t=>`<dd><a href="${home}#tag-${slug(t)}">${esc(t)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd>${e.also?`<dd><a href="${esc(e.also)}" target="_blank" rel="noopener">${esc(new URL(e.also).hostname.replace('www.',''))}</a></dd>`:''}</div>`:''}</dl>
 <div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn" data-keep="${e.id}" aria-pressed="false">${MARK}<span>Save</span></button><button class="btn line" data-copy>Copy link</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}</div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
-<section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p><p><a href="${home}#material-${e.m}">${e.m==='energy'?'See all power and energy entries':e.m==='systems'?'See all entries about systems and methods':'See all entries with '+mat.toLowerCase()}</a></p></div><div><h2>Before you specify it</h2><ul>${ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></section>
+<section class="know"><div class="in"><div><h2>${e.m==='systems'?'About systems and methods':'About '+mat.toLowerCase()}</h2><p>${note}</p><p><a href="https://en.wikipedia.org/wiki/${READ[e.m].replaceAll(' ','_')}" target="_blank" rel="noopener">Background reading: ${READ[e.m]}, Wikipedia</a></p><p><a href="${home}#material-${e.m}">${e.m==='energy'?'See all power and energy entries':e.m==='systems'?'See all entries about systems and methods':'See all entries with '+mat.toLowerCase()}</a></p></div></div></section>
 <section class="more"><div class="in"><h2>Related entries</h2><div class="rel">${related(e,all).map(x=>`<a href="${link(x)}"><i ${sw(x.m,x.n)}>${img(x,home,!!home)}</i><b>${esc(x.t)}</b><small>${esc(x.sec)}</small></a>`).join('')}</div></div></section>
 <nav class="turn" aria-label="Previous and next entry">${[[prev,'Previous'],[next,'Next']].map(([x,w])=>`<a href="${link(x)}" ><small>${w}</small><b>${esc(x.t)}</b></a>`).join('')}</nav></main>`;
 }
@@ -517,10 +521,12 @@ function show(id){ // Section, material, entry or any other anchor
   if(e&&PAGES){location.replace(link(e));return}
   const about=id==='about';
   if(about&&PAGES){location.replace('about/');return}
-  if(!$('page').hidden||e||about){
+  const before=/^before(-\w+)?$/.test(id);
+  if(before&&PAGES){location.replace('before/'+(id==='before'?'':'#'+id));return}
+  if(!$('page').hidden||e||about||before){
     if($('page').hidden){back=scrollY;from=last}
-    const open=!!(e||about);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':'Eco-conscious design solutions';
-    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});return}
+    const open=!!(e||about||before);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':'Eco-conscious design solutions';
+    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
     if(id===from){scrollTo({top:back,behavior:'instant'});return}
   }
   const m=/^material-(\w+)$/.exec(id);

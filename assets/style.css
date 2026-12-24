@@ -82,7 +82,6 @@ dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 24px;padding-top:18px;bo
 .top .btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px currentColor}.top .btn[data-keep]{background:var(--fill);color:var(--ink)}.top .btn[data-keep][aria-pressed=true]{background:var(--ink);color:#fff}
 .shop{font-size:14px;color:var(--dim);margin:12px 0 0}
 .know{background:var(--fill);padding-block:clamp(32px,4.5vw,64px)}
-.know .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,96px)}
 .page h2{font-size:clamp(24px,2.6vw,32px)}
 .know p,.know li{max-width:36em}.know a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}.know a:hover{text-decoration:underline}
 .know ul{list-style:none;margin:14px 0 0;padding:0}.know li{padding-block:12px;border-top:1px solid var(--line);max-width:none}
@@ -98,12 +97,15 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
+.before h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+html:has(body>.before,#page:not([hidden]) .before){scroll-padding-top:0}
+.before .cols>div{display:flex;flex-direction:column;scroll-margin-top:16px}.before ul{list-style:none;margin:0 0 12px;padding:0}.before li{padding-block:10px;border-top:1px solid var(--line)}.before .cols p{margin-top:auto}
 body{overflow-x:clip}
 main.page{touch-action:pan-y pinch-zoom}
 .turn{gap:12px;padding:16px max(16px,2.5vw)}.turn a,.turn a:last-child{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}.turn a:hover{border-color:var(--blue)}.turn small{color:var(--blue)}
 /* anything on its own that can be tapped looks like a button; links inside a sentence or a credit stay links */
-nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
-nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
+nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,dd a,.meta>a,.meta>button,.stat button,.before p>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
+nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,dd a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
 nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}
 .crumb{gap:8px}.meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
@@ -113,7 +115,7 @@ nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-c
 @media(max-width:940px){.index{display:flex;overflow-x:auto;gap:14px}.index a{flex:0 0 100px}
 .tools{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:1/-1}.tools>*{padding-inline:14px}html{scroll-padding-top:128px}
 .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.top,.know .in{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}
 nav{gap:0 8px}.logo{width:100%;min-height:44px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{border-radius:16px}article>div:not(.sw){padding:2px 10px 8px}h3{font-size:15px}article p{display:none}.meta{font-size:13px;gap:6px}.meta>a,.meta>button{padding:4px 10px}.save{top:4px;right:4px;width:40px;height:40px}
 .tools select{padding-inline:12px 24px;background-position:right 13px center,right 8px center}.end a{margin:0}}

@@ -6,7 +6,7 @@ const at = p => new URL('../' + p, import.meta.url);
 const read = p => readFileSync(at(p), 'utf8').trim();
 const data = JSON.parse(read('data/entries.json'));
 const shared = read('src/shared.js');
-const {MATS, NOTES, READ, tileUrl, flatten, entryPage, esc, LOOK} = new Function(shared + '\nreturn {MATS, NOTES, READ, tileUrl, flatten, entryPage, esc, LOOK}')();
+const {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, esc, LOOK} = new Function(shared + '\nreturn {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, esc, LOOK}')();
 
 const all = flatten(data), titles = new Set(), ids = new Set(), problems = [];
 all.forEach((e, i) => {
@@ -34,7 +34,7 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 const fill = (text, parts) => text.replace(/@@(\w+)@@/g, (_, k) => parts[k]);
 const template = read('src/template.html'), style = read('src/style.css'), copy = read('src/copy.js');
 const about = read('src/about.html');
-const page = pages => fill(template, {STYLE: style, ABOUT: pages ? '' : about, ABOUTLINK: pages ? 'about/' : '#about',
+const page = pages => fill(template, {STYLE: style, ABOUT: pages ? '' : about, ABOUTLINK: pages ? 'about/' : '#about', BEFORELINK: pages ? 'before/' : '#before',
   APP: [`const PAGES=${pages};`, shared, copy, read('src/app.js')].join('\n'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c').replace(/\},\{/g, '},\n{')}) + '\n';
 mkdirSync(at('dist/'), {recursive: true});
@@ -59,9 +59,22 @@ writeFileSync(at('about/index.html'), `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}about/">
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
-<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../#list">All entries</a><a href="./" aria-current="page">About</a></nav></div></header>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../#list">All entries</a><a href="./" aria-current="page">About</a><a href="../before/">Before you specify</a></nav></div></header>
 ${about}
 <footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
+</body></html>
+`);
+mkdirSync(at('before/'), {recursive: true});
+writeFileSync(at('before/index.html'), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Before you specify it | Eco-conscious design solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Questions to ask before specifying an eco-conscious material, organized by material.">
+<link rel="canonical" href="${SITE}before/">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../#list">All entries</a><a href="../about/">About</a><a href="./" aria-current="page">Before you specify</a></nav></div></header>
+${beforePage('../')}
+${footer}
 </body></html>
 `);
 // Send the address an entry had before it was retitled to its page
@@ -69,5 +82,5 @@ for (const e of all) for (const was of e.was) {
   mkdirSync(at(`entries/${was}/`), {recursive: true});
   writeFileSync(at(`entries/${was}/index.html`), `<!DOCTYPE html>\n<html lang="en"><meta charset="utf-8"><title>${esc(e.t)}</title><meta http-equiv="refresh" content="0;url=../${e.id}/"><link rel="canonical" href="${SITE}entries/${e.id}/"><a href="../${e.id}/">${esc(e.t)}</a></html>\n`);
 }
-writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', ...all.map(e => `entries/${e.id}/`)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Built the main page, ${all.length} entry pages, the About page and dist/single.html`);
+writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', 'before/', ...all.map(e => `entries/${e.id}/`)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`Built the main page, ${all.length} entry pages, the About and Before you specify pages and dist/single.html`);
