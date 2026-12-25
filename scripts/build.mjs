@@ -35,9 +35,9 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 const fill = (text, parts) => text.replace(/@@(\w+)@@/g, (_, k) => parts[k]);
 const template = read('src/template.html'), style = read('src/style.css'), copy = read('src/copy.js');
-const about = read('src/about.html');
+const about = read('src/about.html').replace('@@N@@', all.length);
 const green = JSON.parse(read('data/greenwashing.json'));
-const page = pages => fill(template, {STYLE: style, ABOUT: pages ? '' : about, ABOUTLINK: pages ? 'about/' : '#about', BEFORELINK: pages ? 'before/' : '#before', GREENLINK: pages ? 'greenwashing/' : '#greenwashing', NEWTAB: pages ? '' : ' target="_blank" rel="noopener"',
+const page = pages => fill(template, {N: all.length, STYLE: style, ABOUT: pages ? '' : about, ABOUTLINK: pages ? 'about/' : '#about', BEFORELINK: pages ? 'before/' : '#before', GREENLINK: pages ? 'greenwashing/' : '#greenwashing', NEWTAB: pages ? '' : ' target="_blank" rel="noopener"',
   APP: [`const PAGES=${pages},GREEN=${JSON.stringify(green).replace(/</g, '\\u003c')};`, shared, copy, read('src/app.js')].join('\n'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c').replace(/\},\{/g, '},\n{')}) + '\n';
 mkdirSync(at('dist/'), {recursive: true});
