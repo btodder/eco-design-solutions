@@ -24,6 +24,8 @@ h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:700;letter-spac
 .index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-bottom:28px}
 .index a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;line-height:1.25;text-align:center}
 .index .sw{width:min(100%,120px);margin:0 auto 6px;transition:scale .25s}.index .sw>img{inset:4%;width:92%;height:92%}.index a:hover .sw{scale:1.07}.index a:hover{color:var(--blue)}
+/* QR code to the public site, home page only */
+#top nav{flex-wrap:nowrap;border:0}#top .logo{width:auto}nav .qr{flex:none;opacity:1;margin-block:4px;background:#fff}.qr svg{display:block;width:82px;height:82px}
 /* search */
 .bar{position:sticky;top:0;z-index:5;background:#fffffff0;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e8e8ed;padding-block:10px}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) 220px 230px auto;gap:8px}
