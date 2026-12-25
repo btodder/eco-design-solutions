@@ -4,7 +4,7 @@ for(const k in MATS)document.documentElement.style.setProperty('--i-'+k,tileUrl(
 const secs=JSON.parse($('data').textContent),all=flatten(secs);
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // named materials and status show on cards; themes show on the item's own page
-const CARDTAGS=['Econyl','Piñatex','Bananatex','Discontinued'];
+const CARDTAGS=['Econyl','Econeer','Piñatex','Bananatex','Discontinued'];
 for(const e of all)e.k=fold([e.t,e.d,e.more||'',e.sec,MATS[e.m][0],...e.tags].join(' '));
 // Entries have their own files on the public site; the single-file copy opens them inside the page
 const link=e=>PAGES?`entries/${e.id}/`:'#'+e.id;
