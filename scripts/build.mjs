@@ -17,6 +17,8 @@ all.forEach((e, i) => {
   if (!/^[a-z0-9-]+$/.test(e.id)) problems.push(`Entry ${e.n} needs a title that makes a plain link: ${e.id}`);
   if (!/^https:\/\//.test(e.src || '')) problems.push(`Entry ${e.n} needs a source, as an https link`);
   for (const w of e.was) if (ids.has(w)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${w}`);
+  if (!(e.why || '').trim()) problems.push(`Entry ${e.n} needs "why": its carbon figure or the reason it helps`);
+  if (e.whySrc && !/^https:\/\//.test(e.whySrc)) problems.push(`Entry ${e.n} has a "whySrc" that is not an https link`);
   if (e.ph) {
     for (const k of e.ph.own ? ['file', 'shows'] : ['file', 'shows', 'by', 'page', ...e.ph.maker ? [] : ['license']]) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
     for (const d of ['images/', 'images/small/']) if (!existsSync(at(d + e.ph.file))) problems.push(`Missing file: ${d}${e.ph.file}`);
