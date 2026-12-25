@@ -138,3 +138,11 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 /* the pictures start right under the search; the other pages are linked at the foot */
 .stat[hidden]{display:none}#list.pics{padding-top:14px}
 nav.ends{border:0;justify-content:center;padding-block:4px 28px}
+@media(min-width:701px){
+.in>details>summary{display:inline-flex;min-height:40px;gap:8px;padding:4px 14px}
+.in>details>summary h2{font-size:15px;line-height:1.25;letter-spacing:0;color:var(--blue);font-weight:400}
+.in>details>summary svg{width:16px;height:16px}
+.turn{display:flex;justify-content:space-between;align-items:center}
+.turn a,.turn a:last-child{flex-direction:row;align-items:center;gap:8px;min-height:40px;max-width:49%;padding:4px 14px;border-radius:22px}
+.turn b{font-size:15px;font-weight:400}
+}
