@@ -1,6 +1,6 @@
 # Eco-conscious design solutions
 
-A website for a list of 196 eco-conscious design solutions, in seven sections: furniture, architecture, packaging, fashion, transportation, products and energy. Readers can search, filter by section or material, and save entries to a shortlist. Every entry also has a page of its own.
+A website for a list of 197 eco-conscious design solutions, in seven sections: furniture, architecture, packaging, fashion, transportation, products and energy. Readers can search, filter by section or material, and save entries to a shortlist. Every entry also has a page of its own.
 
 ## See it
 
