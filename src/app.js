@@ -42,7 +42,7 @@ function draw(){
   options($('fs'),'Section',secs.map((s,i)=>[i,s.name,cs[i]||0]),st.s);
   options($('fm'),'Material',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
   $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
-  $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:`All ${n} entries`;
+  $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:'';$('n').parentElement.hidden=!f;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);
   marks();requestAnimationFrame(()=>place());
   $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark beside any entry to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
@@ -50,7 +50,7 @@ function draw(){
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
 function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false,tag:null});$('q').value='';draw()}
 let back=0,from='';
-const STRIP='<header class="strip"><div class="in">'+document.querySelector('#home nav').outerHTML+'</div></header>';
+const STRIP='<header class="strip"><div class="in">'+'<nav aria-label="Main">'+document.querySelector('#home .logo').outerHTML+document.querySelector('#home nav.ends').innerHTML+'</nav>'+'</div></header>';
 function show(id){ // Section, material, entry or any other anchor
   const e=byId.get(cur(id));
   if(e&&PAGES){location.replace(link(e));return}
@@ -100,12 +100,6 @@ function place(){
 }
 jump.onchange=()=>toSection(+jump.value);
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
-// Two views of the same list: pictures only, or with names and details. The choice is remembered
-const view=pics=>{$('list').classList.toggle('pics',pics);$('view').textContent=pics?'Show names and details':'Pictures only';try{localStorage.setItem('eco-view',pics?'pics':'details')}catch{}place()};
-$('view').onclick=()=>{view(!$('list').classList.contains('pics'));results()};
-// The site opens on the pictures unless the visitor chose names and details
-let chosen;try{chosen=localStorage.getItem('eco-view')}catch{}
-view(chosen!=='details');
 $('rnd').onclick=()=>{location.href=link(all[Math.floor(Math.random()*all.length)])};
 $('cp').onclick=async()=>{const t=all.filter(e=>saved.has(e.id)).map(e=>`${e.n}. ${e.t}. ${e.d}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('Copied')}catch{say('Copying was blocked by the browser')}};
 document.addEventListener('click',ev=>{

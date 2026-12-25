@@ -133,3 +133,6 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{border-radius:16px}article>div:not(.sw){padding:2px 10px 8px}h3{font-size:15px}article p{display:none}.meta{font-size:13px;gap:6px}.meta>a,.meta>button{padding:4px 10px}.save{top:4px;right:4px;width:40px;height:40px}#home nav a[href="#list"]{display:none}#list.pics{gap:2px;padding-inline:8px}.pics article{border-radius:5px}
 .tools select{padding-inline:12px 24px;background-position:right 13px center,right 8px center}.end a{margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* the pictures start right under the search; the other pages are linked at the foot */
+.stat[hidden]{display:none}#list.pics{padding-top:14px}
+nav.ends{border:0;justify-content:center;padding-block:4px 28px}
