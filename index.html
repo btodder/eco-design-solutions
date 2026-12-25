@@ -116,7 +116,7 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
-.before h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.green figure{margin:0 0 16px}.green img{display:block;width:100%;max-width:360px;height:auto;background:#fff;border-radius:18px}.green figcaption{font-size:12px}.green .cols p>a{display:inline-flex;align-items:center;min-height:40px}.before h1,.green h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
 html:has(body>.before,#page:not([hidden]) .before){scroll-padding-top:0}
 .before .cols>div{display:flex;flex-direction:column;scroll-margin-top:16px}.before ul{list-style:none;margin:0 0 12px;padding:0}.before li{padding-block:10px;border-top:1px solid var(--line)}.before .cols p{margin-top:auto}
 body{overflow-x:clip}
@@ -153,7 +153,7 @@ nav.ends{border:0;justify-content:center;padding-block:4px 28px}
 <div class="hero more-ways"><div class="in">
 <div class="lead"><button class="btn" id="rnd">Show me one at random</button></div>
 <div class="index" id="index"></div></div></div>
-<nav class="in ends" aria-label="Main"><a href="#materials">Materials</a><a href="#list">All entries</a><a href="about/">About</a><a href="before/">Before you specify</a></nav>
+<nav class="in ends" aria-label="Main"><a href="#materials">Materials</a><a href="#list">All entries</a><a href="about/">About</a><a href="before/">Before you specify</a><a href="greenwashing/">Greenwashing</a></nav>
 </div>
 <div id="page" hidden></div>
 <footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
@@ -357,7 +357,7 @@ nav.ends{border:0;justify-content:center;padding-block:4px 28px}
 </script>
 <script>
 {
-const PAGES=true;
+const PAGES=true,GREEN=[{"id":"beeswax-food-wraps","title":"Beeswax Food Wraps","text":"Sold as a greener swap for plastic bags and film. A hand-washed wrap never made up its energy and emissions against plastic sandwich bags, however often it was reused. It does cut plastic waste.","photo":{"file":"beeswax-food-wraps.jpg","shows":"A beeswax wrap","by":"Mw1234567","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Beeswax_Wrap.jpg","cut":true},"study":{"url":"https://css.umich.edu/publications/research-publications/environmental-payback-periods-reusable-alternatives-single-use","label":"University of Michigan study, 2021"}},{"id":"reusable-silicone-food-storage-bags","title":"Reusable Silicone Food Storage Bags","text":"Sold as a greener swap for disposable zip-top bags. As usually washed, they did not make up their energy and emissions against plastic sandwich bags. They do cut plastic waste. Washing only when needed, in a full dishwasher, helps.","study":{"url":"https://css.umich.edu/publications/research-publications/environmental-payback-periods-reusable-alternatives-single-use","label":"University of Michigan study, 2021"}}];
 // Used by the page and by scripts/build.mjs: materials, section looks, swatch drawings and the entry page itself
 const MATS={
 wood:['Wood','#b98352'],bamboo:['Bamboo','#d3bd6a'],cork:['Cork','#c4915a'],plants:['Plants and crop waste','#7f9a45'],mycelium:['Mycelium','#e9dfcb'],
@@ -429,6 +429,8 @@ const buyText=b=>b.quote?`Get a quote from ${b.seller}`:b.item?`Buy an example a
 const buyNote=b=>[b.item&&`The shop link goes to one example: ${b.item}.`,b.note].filter(Boolean).join(' ');
 // The questions to ask before specifying, one block per material. home: address of the main page
 const beforePage=home=>`<section class="about before"><div class="in"><h1>Before you specify it</h1><p class="intro">Questions to ask a maker or supplier, by material.</p><p class="jump">${Object.keys(MATS).map(m=>`<a href="#before-${m}">${MATS[m][0]}</a>`).join('')}</p><div class="cols">${Object.keys(MATS).map(m=>`<div id="before-${m}"><h3>${MATS[m][0]}</h3><ul>${NOTES[m].slice(1).map(q=>`<li>${q}</li>`).join('')}</ul><p><a href="${home}#material-${m}">${m==='energy'?'See all power and energy entries':m==='systems'?'See all entries about systems and methods':'See all entries with '+MATS[m][0].toLowerCase()}</a></p></div>`).join('')}</div></div></section>`;
+// Things sold as greener that a study found are not, kept off the main list
+const greenPage=(items,home)=>`<section class="about green"><div class="in"><h1>Greenwashing</h1><p class="intro">Things often sold as the greener choice that, in a study's tests, did not make up the energy and emissions of what they replace. This is about the kind of item, not any one maker's claims.</p><div class="cols">${items.map(g=>`<div id="${g.id}">${g.photo?`<figure><img src="${home}images/${g.photo.file}" alt="${esc(g.photo.shows)}"><figcaption>${credit(g.photo)}</figcaption></figure>`:''}<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><p><a href="${esc(g.study.url)}" target="_blank" rel="noopener">${esc(g.study.label)}</a></p></div>`).join('')}</div></div></section>`;
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
   const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
@@ -544,11 +546,13 @@ function show(id){ // Section, material, entry or any other anchor
   const about=id==='about';
   if(about&&PAGES){location.replace('about/');return}
   const before=/^before(-\w+)?$/.test(id);
+  const green=id==='greenwashing'||GREEN.some(g=>g.id===id),greenId=id==='greenwashing'?'':id;
+  if(green&&PAGES){location.replace('greenwashing/'+(greenId&&'#'+greenId));return}
   if(before&&PAGES){location.replace('before/'+(id==='before'?'':'#'+id));return}
-  if(!$('page').hidden||e||about||before){
+  if(!$('page').hidden||e||about||before||green){
     if($('page').hidden){back=scrollY;from=last}
-    const open=!!(e||about||before);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':'Eco-conscious design solutions';
-    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
+    const open=!!(e||about||before||green);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':green?'Greenwashing':'Eco-conscious design solutions';
+    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):green?greenPage(GREEN,''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
     if(id===from){scrollTo({top:back,behavior:'instant'});return}
   }
   const m=/^material-(\w+)$/.exec(id);

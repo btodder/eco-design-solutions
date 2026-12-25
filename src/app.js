@@ -57,11 +57,13 @@ function show(id){ // Section, material, entry or any other anchor
   const about=id==='about';
   if(about&&PAGES){location.replace('about/');return}
   const before=/^before(-\w+)?$/.test(id);
+  const green=id==='greenwashing'||GREEN.some(g=>g.id===id),greenId=id==='greenwashing'?'':id;
+  if(green&&PAGES){location.replace('greenwashing/'+(greenId&&'#'+greenId));return}
   if(before&&PAGES){location.replace('before/'+(id==='before'?'':'#'+id));return}
-  if(!$('page').hidden||e||about||before){
+  if(!$('page').hidden||e||about||before||green){
     if($('page').hidden){back=scrollY;from=last}
-    const open=!!(e||about||before);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':'Eco-conscious design solutions';
-    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
+    const open=!!(e||about||before||green);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':green?'Greenwashing':'Eco-conscious design solutions';
+    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):green?greenPage(GREEN,''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
     if(id===from){scrollTo({top:back,behavior:'instant'});return}
   }
   const m=/^material-(\w+)$/.exec(id);

@@ -111,7 +111,7 @@ footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
-.before h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.green figure{margin:0 0 16px}.green img{display:block;width:100%;max-width:360px;height:auto;background:#fff;border-radius:18px}.green figcaption{font-size:12px}.green .cols p>a{display:inline-flex;align-items:center;min-height:40px}.before h1,.green h1{margin-bottom:8px}.intro{margin:0 0 20px;font-size:19px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
 html:has(body>.before,#page:not([hidden]) .before){scroll-padding-top:0}
 .before .cols>div{display:flex;flex-direction:column;scroll-margin-top:16px}.before ul{list-style:none;margin:0 0 12px;padding:0}.before li{padding-block:10px;border-top:1px solid var(--line)}.before .cols p{margin-top:auto}
 body{overflow-x:clip}
