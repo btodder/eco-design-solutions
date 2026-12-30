@@ -74,7 +74,7 @@ const greenPage=(items,home)=>`<section class="about green"><div class="in"><h1>
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
   const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
-  return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#list">All entries</a><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
+  return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
 <h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <p class="detail"><b>Why it helps.</b> ${esc(e.why||'')}</p>
 <dl><div><dt>Main material</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>${e.tags.length>1?'Tags':'Tag'}</dt>${e.tags.map(t=>`<dd><a href="${home}#tag-${slug(t)}">${esc(t)}</a></dd>`).join('')}</div>`:''}${e.whySrc?`<div><dt>Figure from</dt><dd><a href="${esc(e.whySrc)}" target="_blank" rel="noopener">${esc(new URL(e.whySrc).hostname.replace('www.',''))}</a></dd></div>`:''}${e.paper?`<div><dt>Research</dt>${e.paper.map(x=>`<dd><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd>${e.also?`<dd><a href="${esc(e.also)}" target="_blank" rel="noopener">${esc(new URL(e.also).hostname.replace('www.',''))}</a></dd>`:''}</div>`:''}</dl>
