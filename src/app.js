@@ -45,7 +45,7 @@ function draw(){
   $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:'';$('n').parentElement.hidden=!f;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);$('list').classList.toggle('faved',st.fav);
   marks();requestAnimationFrame(()=>place());
-  $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use Save on any entry’s page to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
+  $('none').hidden=!!n;$('none').textContent=st.fav&&!saved.size?'Nothing saved yet. Use the bookmark button on any entry’s page to add it to your shortlist.':'No entries match. Try a shorter word, or clear the filters.';
 }
 const bar=document.querySelector('.bar'),results=()=>scrollTo({top:document.querySelector('main').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});
 function clear(){Object.assign(st,{q:'',s:null,m:null,fav:false,tag:null});$('q').value='';draw()}
@@ -74,7 +74,7 @@ function show(id){ // Section, material, entry or any other anchor
   const sec=/^section-(\d)$/.exec(id);if(sec&&$('list').classList.contains('pics')){draw();toSection(+sec[1]);return}
   if(id)$(id)?.scrollIntoView();
 }
-const marks=()=>document.querySelectorAll('[data-keep]').forEach(b=>{const is=saved.has(b.dataset.keep);b.setAttribute('aria-pressed',is);b.querySelector('span').textContent=is?'Saved':'Save'});
+const marks=()=>document.querySelectorAll('[data-keep]').forEach(b=>{const is=saved.has(b.dataset.keep);b.setAttribute('aria-pressed',is);b.title=is?'Remove from saved':'Save';b.setAttribute('aria-label','Save')});
 function say(t){$('msg').textContent=t}
 const early=new Map();
 async function put(col,id,add){const old=byId.get(id).was;if(add)await col.doc(id).set({saved:true});else{await col.doc(id).delete();for(const w of old)await col.doc(w).delete()}}

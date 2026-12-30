@@ -151,3 +151,5 @@ nav.ends{border:0;justify-content:center;padding-block:4px 28px}
 #list.pics.faved .save svg{display:none}#list.pics.faved .save::after{content:"\00d7";font-size:20px;line-height:1}
 #list.pics.faved .save::before{content:"";position:absolute;inset:-7px}
 @media(max-width:700px){#list.pics.faved{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+/* Save and Copy link show a symbol only */
+.top .btn.icon{width:44px;padding:0;justify-content:center;flex:none}.top .btn.icon svg{width:20px;stroke-linecap:round}
