@@ -60,7 +60,7 @@ function sheet(){
   document.body.append(d);document.body.classList.add('printing');
 }
 let back=0,from='';
-const STRIP='<header class="strip"><div class="in">'+'<nav aria-label="Main">'+document.querySelector('#home .logo').outerHTML+document.querySelector('#home nav.ends').innerHTML+'</nav>'+'</div></header>';
+const STRIP='<header class="strip"><div class="in">'+'<nav aria-label="Main">'+[...document.querySelectorAll('#home nav.ends a')].map(a=>a.outerHTML).join('')+'</nav>'+'</div></header>';
 function show(id){ // Section, material, entry or any other anchor
   const e=byId.get(cur(id));
   if(e&&PAGES){location.replace(link(e));return}

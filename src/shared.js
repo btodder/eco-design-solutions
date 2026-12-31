@@ -73,7 +73,7 @@ const beforePage=home=>`<section class="about before"><div class="in"><h1>Before
 // Things sold as greener that a study found are not, kept off the main list
 const greenPage=(items,home)=>`<section class="about green"><div class="in"><h1>Greenwashing</h1><p class="intro">Things often sold as the greener choice that, in a study's tests, did not make up the energy and emissions of what they replace. This is about the kind of item, not any one maker's claims.</p><div class="cols">${items.map(g=>`<div id="${g.id}">${g.photo?`<figure><img src="${home}images/${g.photo.file}" alt="${esc(g.photo.shows)}"><figcaption>${credit(g.photo)}</figcaption></figure>`:''}<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><p><a href="${esc(g.study.url)}" target="_blank" rel="noopener">${esc(g.study.label)}</a></p></div>`).join('')}</div></div></section>`;
 // The header of an entry's page: the name of the site and a button to the entry's section
-const entryStrip=(e,home)=>`<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="${home||'#top'}">Eco-conscious design</a><a class="crumb" href="${home}#section-${e.s}">${esc(e.sec)}</a></nav></div></header>`;
+const entryStrip=(e,home)=>`<header class="strip"><div class="in"><nav aria-label="Main"><a class="crumb" href="${home}#section-${e.s}">${esc(e.sec)}</a></nav></div></header>`;
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
   const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];

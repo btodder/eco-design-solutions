@@ -20,8 +20,10 @@ nav a{color:var(--ink);text-decoration:none;min-height:48px;display:flex;align-i
 h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:0}
 .btn{min-height:44px;padding:0 22px;border-radius:22px;background:#0071e3;color:#fff}.btn:hover{background:#0077ed}
 /* QR code to the public site, home page only */
-#top nav{flex-wrap:nowrap;gap:clamp(8px,2vw,20px);border:0}#top .logo{width:auto;line-height:1.25}#top .btn{flex:none;padding-inline:clamp(14px,2vw,22px)}nav .qr{flex:none;opacity:1;margin-block:4px;background:#fff}.qr svg{display:block;width:82px;height:82px}
-@media(max-width:374px){#top .btn{width:84px;line-height:1.15}#top .logo{font-size:15px}}
+/* the QR code sits beside the site name at the foot of the home page only */
+footer .end .up{margin-inline-start:auto}footer .qr{display:block;flex:none;background:#fff;border-radius:6px;line-height:0}.qr svg{display:block;width:56px;height:56px}
+body:has(#page:not([hidden])) footer .qr{display:none}
+@media(max-width:374px){footer .logo{font-size:14px}footer .end{gap:4px 8px}}
 /* search */
 .bar{position:sticky;top:0;z-index:5;background:#fffffff0;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e8e8ed;padding-block:10px}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) 220px 230px auto;gap:8px}
@@ -115,7 +117,9 @@ dt+dd:last-child:not(.tags) a::before{content:"";position:absolute;inset:0}
 /* footer and about page */
 footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 /* the site name at the foot is the same link as the one at the top */
-footer .logo{display:flex;align-items:center;width:auto;min-height:48px;color:var(--ink);text-decoration:none}footer .logo:hover{color:var(--blue)}
+footer .logo{display:flex;align-items:center;margin:0;width:auto;min-height:48px;color:var(--ink);text-decoration:none}footer .logo:hover{color:var(--blue)}
+/* with no site name in the headers, their buttons stay at the right */
+.strip nav{justify-content:flex-end}
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}
@@ -129,7 +133,7 @@ nav[aria-label=Main] a:not(.logo),.know p>a,.meta>a,.meta>button,.stat button,.b
 nav[aria-label=Main] a:not(.logo):hover,.know p>a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover,.green p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
 nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}nav[aria-label=Main] a.crumb{color:var(--blue)}
 .meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
-.end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
+.end{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:10px}
 .end span{margin-inline-end:auto}
 .end .up{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -174,3 +178,7 @@ body.printing>:not(#sheet){display:none!important}body.printing #sheet{display:b
 #sheet .row{display:grid;grid-template-columns:1.5in minmax(0,1fr);gap:14pt;padding-block:12pt;border-top:1px solid #ccc;break-inside:avoid}
 #sheet img{width:1.5in;height:auto}
 }
+/* Random Entry sits with the page links on the home page's bottom row; four have to fit on a phone */
+.foot nav.ends button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:6px 0;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:inherit;line-height:1.25;cursor:pointer;opacity:.85}
+.foot nav.ends button:hover{opacity:1;color:var(--blue);border-color:var(--blue);background:#f0f6fd}
+.foot nav.ends{column-gap:clamp(3px,1.2vw,10px)}.foot nav.ends a:not(.logo),.foot nav.ends button{padding:4px clamp(3px,2.2vw,16px);font-size:clamp(10px,3vw,14px);white-space:nowrap}
