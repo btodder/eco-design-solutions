@@ -53,7 +53,7 @@ for(const k in MATS)tiles[k]=ART[k]();
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),
 sw=(m,i=0)=>`class="sw" style="--c:${MATS[m][1]};--i:var(--i-${m});--p:${i*37%110}px ${i*61%110}px"`,
 slug=t=>t.normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/[\s_-]+/g,'-'),
-flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,more:e.detail,src:e.source,ph:e.photo,buy:e.buy,tags:e.tags||[],was:[].concat(e.formerId||[]),also:e.also,paper:e.paper,why:e.why,whySrc:e.whySrc,id:slug(e.title)})));
+flatten=secs=>secs.flatMap((s,si)=>s.entries.map(e=>({n:e.n,s:si,sec:s.name,m:e.material,t:e.title,d:e.text,more:e.detail,src:e.source,ph:e.photo,buy:e.buy,tags:e.tags||[],was:[].concat(e.formerId||[]),also:e.also,paper:e.paper,why:e.why,proof:e.proof,whySrc:e.whySrc,id:slug(e.title)})));
 const MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 const CHAIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>';
 // Up to six neighbors: same material and section first, then same material, then same section

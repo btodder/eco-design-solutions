@@ -18,6 +18,7 @@ all.forEach((e, i) => {
   if (!/^https:\/\//.test(e.src || '')) problems.push(`Entry ${e.n} needs a source, as an https link`);
   for (const w of e.was) if (ids.has(w)) problems.push(`Entry ${e.n} has a former link that another entry uses: ${w}`);
   if (!(e.why || '').trim()) problems.push(`Entry ${e.n} needs "why": its carbon figure or the reason it helps`);
+  if (!['measured', 'likely', 'unproven'].includes(e.proof)) problems.push(`Entry ${e.n} needs "proof": measured, likely or unproven`);
   if (e.whySrc && !/^https:\/\//.test(e.whySrc)) problems.push(`Entry ${e.n} has a "whySrc" that is not an https link`);
   if (e.ph) {
     for (const k of e.ph.own ? ['file', 'shows'] : ['file', 'shows', 'by', 'page', ...e.ph.maker ? [] : ['license']]) if (!e.ph[k]) problems.push(`The photo of entry ${e.n} needs "${k}"`);
