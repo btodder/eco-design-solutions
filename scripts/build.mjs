@@ -6,7 +6,7 @@ const at = p => new URL('../' + p, import.meta.url);
 const read = p => readFileSync(at(p), 'utf8').trim();
 const data = JSON.parse(read('data/entries.json'));
 const shared = read('src/shared.js');
-const {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, greenPage, esc, LOOK} = new Function(shared + '\nreturn {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, greenPage, esc, LOOK}')();
+const {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, greenPage, esc, LOOK, entryStrip} = new Function(shared + '\nreturn {MATS, NOTES, READ, tileUrl, flatten, entryPage, beforePage, greenPage, esc, LOOK, entryStrip}')();
 
 const all = flatten(data), titles = new Set(), ids = new Set(), problems = [];
 all.forEach((e, i) => {
@@ -52,7 +52,7 @@ const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/
 for (const e of all) {
   mkdirSync(at(`entries/${e.id}/`), {recursive: true});
   writeFileSync(at(`entries/${e.id}/index.html`), fill(shell, {TITLE: esc(e.t), TEXT: esc(e.d), URL: `${SITE}entries/${e.id}/`,
-    WAS: e.was.length ? ` data-was="${esc(e.was.join(' '))}"` : '', FOOTER: footer, PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
+    WAS: e.was.length ? ` data-was="${esc(e.was.join(' '))}"` : '', FOOTER: footer, STRIP: entryStrip(e, '../../'), PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
 }
 mkdirSync(at('about/'), {recursive: true});
 writeFileSync(at('about/index.html'), `<!DOCTYPE html>

@@ -84,7 +84,6 @@ main:not(.page){margin-top:0}
 .top figure .sw>img{inset:2%;width:96%;height:96%}.top figure .sw>img.shot{object-fit:contain;border-radius:18px}
 figcaption{font-size:12px;line-height:1.45;padding-top:8px;color:var(--dim);text-align:center}figcaption a{color:inherit;text-underline-offset:3px}
 .say{display:flex;flex-direction:column;align-items:flex-start}
-.crumb{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;font-size:14px}.crumb a{min-height:44px;display:flex;align-items:center;text-decoration:none}.crumb a:hover{text-decoration:underline}
 .page h1{margin-top:12px;font-size:clamp(32px,4.2vw,52px);overflow-wrap:break-word}
 .text{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin:18px 0 22px}
 .detail{font-size:17px;margin:-6px 0 22px;color:var(--dim)}
@@ -127,10 +126,10 @@ html:has(body>.before,#page:not([hidden]) .before){scroll-padding-top:0}
 body{overflow-x:clip}
 main.page{touch-action:pan-y pinch-zoom}
 /* anything on its own that can be tapped looks like a button; links inside a sentence or a credit stay links */
-nav[aria-label=Main] a:not(.logo),.crumb a,.know p>a,.meta>a,.meta>button,.stat button,.before p>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
-nav[aria-label=Main] a:not(.logo):hover,.crumb a:hover,.know p>a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
-nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}
-.crumb{gap:8px}.meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
+nav[aria-label=Main] a:not(.logo),.know p>a,.meta>a,.meta>button,.stat button,.before p>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--blue);text-decoration:none;line-height:1.25}
+nav[aria-label=Main] a:not(.logo):hover,.know p>a:hover,.meta>a:hover,.meta>button:hover,.stat button:hover,.before p>a:hover{border-color:var(--blue);background:#f0f6fd;text-decoration:none}
+nav[aria-label=Main] a:not(.logo){margin-block:6px;color:var(--ink)}nav a[aria-current=page]{border-color:var(--ink)}nav[aria-label=Main] a.crumb{color:var(--blue)}
+.meta{gap:6px}.meta>a,.meta>button{min-height:36px;padding:4px 12px}.know p>a{text-align:center}
 .end{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-block:10px}
 .end span{margin-inline-end:auto}
 .end .up{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
@@ -447,11 +446,12 @@ const buyNote=b=>[b.item&&`The shop link goes to one example: ${b.item}.`,b.note
 const beforePage=home=>`<section class="about before"><div class="in"><h1>Before you specify it</h1><p class="intro">Questions to ask a maker or supplier, by material.</p><p class="jump">${Object.keys(MATS).map(m=>`<a href="#before-${m}">${MATS[m][0]}</a>`).join('')}</p><div class="cols">${Object.keys(MATS).map(m=>`<div id="before-${m}"><h3>${MATS[m][0]}</h3><ul>${NOTES[m].slice(1).map(q=>`<li>${q}</li>`).join('')}</ul><p><a href="${home}#material-${m}">${m==='energy'?'See all power and energy entries':m==='systems'?'See all entries about systems and methods':'See all entries with '+MATS[m][0].toLowerCase()}</a></p></div>`).join('')}</div></div></section>`;
 // Things sold as greener that a study found are not, kept off the main list
 const greenPage=(items,home)=>`<section class="about green"><div class="in"><h1>Greenwashing</h1><p class="intro">Things often sold as the greener choice that, in a study's tests, did not make up the energy and emissions of what they replace. This is about the kind of item, not any one maker's claims.</p><div class="cols">${items.map(g=>`<div id="${g.id}">${g.photo?`<figure><img src="${home}images/${g.photo.file}" alt="${esc(g.photo.shows)}"><figcaption>${credit(g.photo)}</figcaption></figure>`:''}<h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><p><a href="${esc(g.study.url)}" target="_blank" rel="noopener">${esc(g.study.label)}</a></p></div>`).join('')}</div></div></section>`;
+// The header of an entry's page: the name of the site and a button to the entry's section
+const entryStrip=(e,home)=>`<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="${home||'#top'}">Eco-conscious design</a><a class="crumb" href="${home}#section-${e.s}">${esc(e.sec)}</a></nav></div></header>`;
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
   const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
-  return `<main class="page"><div class="top"><div class="say"><p class="crumb"><a href="${home}#section-${e.s}">${esc(e.sec)}</a></p>
-<h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
+  return `<main class="page"><div class="top"><div class="say"><h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <p class="detail"><b>Why it helps.</b> ${esc(e.why||'')}</p>
 <dl><div><dt>Type</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>${e.tags.length>1?'Tags':'Tag'}</dt><dd class="tags">${e.tags.map(t=>`<a href="${home}#tag-${slug(t)}">${esc(t)}</a>`).join(', ')}</dd></div>`:''}${e.whySrc?`<div><dt>Figure from</dt><dd><a href="${esc(e.whySrc)}" target="_blank" rel="noopener">${esc(new URL(e.whySrc).hostname.replace('www.',''))}</a></dd></div>`:''}${e.paper?`<div><dt>Research</dt>${e.paper.map(x=>`<dd><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd>${e.also?`<dd><a href="${esc(e.also)}" target="_blank" rel="noopener">${esc(new URL(e.also).hostname.replace('www.',''))}</a></dd>`:''}</div>`:''}</dl>
 ${e.tags.includes('Discontinued')?'<p class="gone"><b>Discontinued.</b> No longer sold.</p>':''}<div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn icon" data-keep="${e.id}" aria-pressed="false" aria-label="Save" title="Save">${MARK}</button><button class="btn line icon" data-copy aria-label="Copy link" title="Copy link">${CHAIN}</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}</div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
@@ -568,7 +568,7 @@ function show(id){ // Section, material, entry or any other anchor
   if(!$('page').hidden||e||about||before||green){
     if($('page').hidden){back=scrollY;from=last}
     const open=!!(e||about||before||green);$('page').hidden=!open;$('home').hidden=open;document.title=e?e.t:about?'About this list':before?'Before you specify it':green?'Greenwashing':'Eco-conscious design solutions';
-    if(open){$('page').innerHTML=STRIP+(e?entryPage(e,all,'',link):before?beforePage(''):green?greenPage(GREEN,''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
+    if(open){$('page').innerHTML=(e?entryStrip(e,''):STRIP)+(e?entryPage(e,all,'',link):before?beforePage(''):green?greenPage(GREEN,''):$('aboutpage').innerHTML);marks();scrollTo({top:0,behavior:'instant'});if(before&&id!=='before')$(id)?.scrollIntoView({behavior:'instant'});return}
     if(id===from){scrollTo({top:back,behavior:'instant'});return}
   }
   const m=/^material-(\w+)$/.exec(id);
