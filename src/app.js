@@ -40,7 +40,7 @@ function draw(){
   const f=!!(st.q||st.s!==null||st.m||st.fav||st.tag);
   document.querySelectorAll('[data-sec]').forEach(x=>{x.hidden=!perSec[x.dataset.sec];x.querySelector('header p').hidden=f&&(st.q||st.m||st.fav||st.tag)});
   options($('fs'),'Section',secs.map((s,i)=>[i,s.name,cs[i]||0]),st.s);
-  options($('fm'),'Material',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
+  options($('fm'),'Type',Object.keys(MATS).map(m=>[m,MATS[m][0],cm[m]||0]),st.m);
   $('mats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.m===b.dataset.m));
   $('n').textContent=f?`${n} of ${all.length} entries${st.tag?' tagged '+st.tag:''}`:'';$('n').parentElement.hidden=!f;
   $('clr').hidden=!f;$('fav').textContent=`Saved: ${saved.size}`;$('fav').setAttribute('aria-pressed',st.fav);$('cp').hidden=!(st.fav&&saved.size);$('list').classList.toggle('faved',st.fav);
