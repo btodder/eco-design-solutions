@@ -37,7 +37,7 @@ h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:700;letter-spac
 #q::placeholder{color:var(--dim)}
 h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-weight:600;margin:0}
 /* the foot of the home page: materials and sections side by side, then the page links in one row */
-.foot{background:var(--fill);border-top:1px solid var(--line);margin-top:32px;padding-block:36px 14px}
+.foot{background:var(--fill);border-top:1px solid var(--line);padding-block:36px 14px}
 .foot>.in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
 .foot h2{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--dim);margin:0 0 14px}
 #mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -171,9 +171,9 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 <main><div class="in stat" hidden><span id="n" role="status"></span><button id="clr" hidden>Clear filters</button><button id="cp" hidden>Copy shortlist</button><span id="msg" role="status"></span></div>
 <div id="list" class="pics"></div><select id="jump" aria-label="Jump to a category" hidden></select><p class="in" id="none" hidden></p></main>
 <div class="foot"><div class="in">
-<section id="materials"><h2>Materials</h2><div id="mats" role="group" aria-label="Filter by material"></div></section>
+<section id="materials"><h2>Type</h2><div id="mats" role="group" aria-label="Filter by material"></div></section>
 <section><h2>Sections</h2><div class="index" id="index"></div></section>
-<nav class="ends" aria-label="Main"><a href="#materials">Materials</a><a href="about/">About</a><a href="before/">Before you specify</a><a href="greenwashing/">Greenwashing</a></nav>
+<nav class="ends" aria-label="Main"><a href="about/">About</a><a href="before/">Before you specify</a><a href="greenwashing/">Greenwashing</a></nav>
 </div></div>
 </div>
 <div id="page" hidden></div>

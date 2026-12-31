@@ -32,7 +32,7 @@ h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:700;letter-spac
 #q::placeholder{color:var(--dim)}
 h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-weight:600;margin:0}
 /* the foot of the home page: materials and sections side by side, then the page links in one row */
-.foot{background:var(--fill);border-top:1px solid var(--line);margin-top:32px;padding-block:36px 14px}
+.foot{background:var(--fill);border-top:1px solid var(--line);padding-block:36px 14px}
 .foot>.in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
 .foot h2{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--dim);margin:0 0 14px}
 #mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

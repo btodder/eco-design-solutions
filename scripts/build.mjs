@@ -62,7 +62,7 @@ writeFileSync(at('about/index.html'), `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}about/">
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
-<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="./" aria-current="page">About</a><a href="../before/">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="./" aria-current="page">About</a><a href="../before/">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
 ${about}
 <footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
 </body></html>
@@ -75,7 +75,7 @@ writeFileSync(at('before/index.html'), `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}before/">
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
-<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../about/">About</a><a href="./" aria-current="page">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../about/">About</a><a href="./" aria-current="page">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
 ${beforePage('../')}
 ${footer}
 </body></html>
@@ -88,7 +88,7 @@ writeFileSync(at('greenwashing/index.html'), `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}greenwashing/">
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
-<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../#materials">Materials</a><a href="../about/">About</a><a href="../before/">Before you specify</a><a href="./" aria-current="page">Greenwashing</a></nav></div></header>
+<header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../about/">About</a><a href="../before/">Before you specify</a><a href="./" aria-current="page">Greenwashing</a></nav></div></header>
 ${greenPage(green, '../')}
 ${footer}
 </body></html>
