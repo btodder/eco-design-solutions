@@ -56,7 +56,7 @@ for (const e of all) {
 }
 mkdirSync(at('about/'), {recursive: true});
 writeFileSync(at('about/index.html'), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>About this list | Eco-conscious design solutions</title>
+<html lang="en"><head><meta charset="utf-8"><title>About | Eco-conscious design</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="What the list covers, how far it has been checked, and where its photos come from.">
 <link rel="canonical" href="${SITE}about/">
@@ -64,14 +64,14 @@ writeFileSync(at('about/index.html'), `<!DOCTYPE html>
 </head><body>
 <header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="./" aria-current="page">About</a><a href="../before/">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
 ${about}
-<footer><div class="in end"><span>Eco-conscious design solutions</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
+<footer><div class="in end"><span>Eco-conscious design</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
 </body></html>
 `);
 mkdirSync(at('before/'), {recursive: true});
 writeFileSync(at('before/index.html'), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Before you specify it | Eco-conscious design solutions</title>
+<html lang="en"><head><meta charset="utf-8"><title>Before you specify | Eco-conscious design</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Questions to ask before specifying an eco-conscious material, organized by material.">
+<meta name="description" content="Questions to ask before specifying an eco-conscious material, organized by type.">
 <link rel="canonical" href="${SITE}before/">
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
@@ -82,7 +82,7 @@ ${footer}
 `);
 mkdirSync(at('greenwashing/'), {recursive: true});
 writeFileSync(at('greenwashing/index.html'), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Greenwashing | Eco-conscious design solutions</title>
+<html lang="en"><head><meta charset="utf-8"><title>Greenwashing | Eco-conscious design</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Things often sold as greener that a study found are not better than what they replace on energy and emissions.">
 <link rel="canonical" href="${SITE}greenwashing/">
