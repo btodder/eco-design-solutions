@@ -33,15 +33,16 @@ h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:700;letter-spac
 h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-weight:600;margin:0}
 /* the foot of the home page: materials, sections and the other pages in three columns */
 .foot{background:var(--fill);border-top:1px solid var(--line);margin-top:32px;padding-block:36px}
-.foot>.in{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,.8fr);gap:32px;align-items:start}
+.foot>.in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,.7fr);gap:32px;align-items:start}
 .foot h2{font-size:13px;line-height:1.5;letter-spacing:0;color:var(--dim);margin:0 0 14px}
 #mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #mats button,.index a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;background:#fff;font-size:14px;line-height:1.25;text-align:left}
 #mats .sw{flex:none;width:28px;height:28px;aspect-ratio:auto;border-radius:50%;background:var(--c) var(--i) var(--p)/70px}#mats .sw::after{content:none}
 #mats small{color:var(--dim);font-size:14px;white-space:nowrap}
 #mats button[aria-pressed=true]{background:var(--ink);color:#fff}#mats button[aria-pressed=true] small{color:#d2d2d7}
-.index{display:grid;gap:8px}.index a{color:var(--ink);text-decoration:none}.index a:hover,#mats button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
-.index .sw{flex:none;width:32px;height:32px;border-radius:6px}.index .sw>img,.index .sw>img.shot{inset:0;width:100%;height:100%;border-radius:0}.index .sw>img:not(.shot){object-fit:contain}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.index a{color:var(--ink);text-decoration:none}.index a:hover,#mats button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+@media(max-width:359px){.index a{font-size:12px;gap:8px;padding-inline:8px}}
+.index .sw{flex:none;width:28px;height:28px;border-radius:6px}.index .sw>img,.index .sw>img.shot{inset:0;width:100%;height:100%;border-radius:0}.index .sw>img:not(.shot){object-fit:contain}
 /* the grid */
 .stat{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;min-height:64px;color:var(--dim)}
 .stat button{min-height:44px;padding:0 4px;color:var(--blue)}
