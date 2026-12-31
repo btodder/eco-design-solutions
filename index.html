@@ -165,6 +165,9 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 /* entry pages: the two dropdowns line up with the title and buttons in the right-hand column */
 @media(min-width:701px){.know>.in,.more>.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,64px)}.know>.in>details,.more>.in>details{grid-column:2}.more .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:940px){.more .rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* how sure the carbon saving is */
+.proof{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:5px 12px;border-radius:999px;background:#f0f0f2;color:#515154;font-size:14px;font-weight:600}.proof::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#86868b}
+.proof.measured{background:#e8f5e9;color:#1b5e20}.proof.measured::before{background:#2e7d32}.proof.likely{background:#fff4e0;color:#6e4400}.proof.likely::before{background:#c77700}
 /* a saved list printed as a sheet: picture beside the words, nothing else from the page */
 #sheet{display:none}
 @media print{
@@ -460,7 +463,7 @@ const entryStrip=(e,home)=>`<header class="strip"><div class="in"><nav aria-labe
 // home: address of the main page ('' when already on it). link: address of an entry's page
 function entryPage(e,all,home,link){
   const [note]=NOTES[e.m],mat=MATS[e.m][0],prev=all[e.n-2]||all.at(-1),next=all[e.n]||all[0];
-  return `<main class="page"><div class="top"><div class="say"><h1>${esc(e.t)}</h1><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
+  return `<main class="page"><div class="top"><div class="say"><h1>${esc(e.t)}</h1><p class="proof ${e.proof}">Carbon saving: ${e.proof}</p><p class="text">${esc(e.d)}</p>${e.more?`<p class="detail">${esc(e.more)}</p>`:''}
 <p class="detail"><b>Why it helps.</b> ${esc(e.why||'')}</p>
 <dl><div><dt>Type</dt><dd><a href="${home}#material-${e.m}">${mat}</a></dd></div>${e.tags.length?`<div><dt>${e.tags.length>1?'Tags':'Tag'}</dt><dd class="tags">${e.tags.map(t=>`<a href="${home}#tag-${slug(t)}">${esc(t)}</a>`).join(', ')}</dd></div>`:''}${e.whySrc?`<div><dt>Figure from</dt><dd><a href="${esc(e.whySrc)}" target="_blank" rel="noopener">${esc(new URL(e.whySrc).hostname.replace('www.',''))}</a></dd></div>`:''}${e.paper?`<div><dt>Research</dt>${e.paper.map(x=>`<dd><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></dd>`).join('')}</div>`:''}${e.src?`<div><dt>Source</dt><dd><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(new URL(e.src).hostname.replace('www.',''))}</a></dd>${e.also?`<dd><a href="${esc(e.also)}" target="_blank" rel="noopener">${esc(new URL(e.also).hostname.replace('www.',''))}</a></dd>`:''}</div>`:''}</dl>
 ${e.tags.includes('Discontinued')?'<p class="gone"><b>Discontinued.</b> No longer sold.</p>':''}<div class="acts">${e.buy?`<a class="btn buy" href="${esc(e.buy.url)}" target="_blank" rel="noopener">${esc(buyText(e.buy))}</a>`:''}<button class="btn icon" data-keep="${e.id}" aria-pressed="false" aria-label="Save" title="Save">${MARK}</button><button class="btn line icon" data-copy aria-label="Copy link" title="Copy link">${CHAIN}</button><span role="status" class="said"></span></div>${e.buy&&buyNote(e.buy)?`<p class="shop">${esc(buyNote(e.buy))}</p>`:''}</div>${e.ph?`<figure><div ${sw(e.m,e.n)}>${img(e,home,false,e.ph.shows).replace(' loading="lazy"','')}</div><figcaption>${credit(e.ph)}</figcaption></figure>`:`<div ${sw(e.m,e.n)}></div>`}</div>
@@ -570,7 +573,7 @@ const listLink=()=>SITE+'#list='+listed().map(e=>e.id).join('.');
 function sheet(){
   $('sheet')?.remove();const rows=listed();if(!rows.length||$('home').hidden)return;
   const d=document.createElement('div');d.id='sheet';
-  d.innerHTML=`<h1>Eco-conscious design</h1><p>${rows.length} ${rows.length===1?'entry':'entries'} · ${SITE}</p>`+rows.map(e=>`<div class="row">${e.ph?`<img src="images/small/${e.ph.file}" alt="">`:'<i></i>'}<div><h2>${esc(e.t)}</h2><p><small>${esc(secs[e.s].name)}</small></p><p>${esc(e.d)}</p><p><b>Why it helps:</b> ${esc(e.why)}</p>${e.buy?`<p>${esc(buyText(e.buy))}: ${esc(e.buy.url)}</p>`:''}<p><small>${SITE}entries/${e.id}/</small></p></div></div>`).join('');
+  d.innerHTML=`<h1>Eco-conscious design</h1><p>${rows.length} ${rows.length===1?'entry':'entries'} · ${SITE}</p>`+rows.map(e=>`<div class="row">${e.ph?`<img src="images/small/${e.ph.file}" alt="">`:'<i></i>'}<div><h2>${esc(e.t)}</h2><p><small>${esc(secs[e.s].name)} · Carbon saving: ${e.proof}</small></p><p>${esc(e.d)}</p><p><b>Why it helps:</b> ${esc(e.why)}</p>${e.buy?`<p>${esc(buyText(e.buy))}: ${esc(e.buy.url)}</p>`:''}<p><small>${SITE}entries/${e.id}/</small></p></div></div>`).join('');
   document.body.append(d);document.body.classList.add('printing');
 }
 let back=0,from='';

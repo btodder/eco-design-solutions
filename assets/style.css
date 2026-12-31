@@ -160,6 +160,9 @@ nav{gap:0 8px}.logo{width:100%;min-height:44px}
 /* entry pages: the two dropdowns line up with the title and buttons in the right-hand column */
 @media(min-width:701px){.know>.in,.more>.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,64px)}.know>.in>details,.more>.in>details{grid-column:2}.more .rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:940px){.more .rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* how sure the carbon saving is */
+.proof{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:5px 12px;border-radius:999px;background:#f0f0f2;color:#515154;font-size:14px;font-weight:600}.proof::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#86868b}
+.proof.measured{background:#e8f5e9;color:#1b5e20}.proof.measured::before{background:#2e7d32}.proof.likely{background:#fff4e0;color:#6e4400}.proof.likely::before{background:#c77700}
 /* a saved list printed as a sheet: picture beside the words, nothing else from the page */
 #sheet{display:none}
 @media print{

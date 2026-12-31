@@ -56,7 +56,7 @@ const listLink=()=>SITE+'#list='+listed().map(e=>e.id).join('.');
 function sheet(){
   $('sheet')?.remove();const rows=listed();if(!rows.length||$('home').hidden)return;
   const d=document.createElement('div');d.id='sheet';
-  d.innerHTML=`<h1>Eco-conscious design</h1><p>${rows.length} ${rows.length===1?'entry':'entries'} · ${SITE}</p>`+rows.map(e=>`<div class="row">${e.ph?`<img src="images/small/${e.ph.file}" alt="">`:'<i></i>'}<div><h2>${esc(e.t)}</h2><p><small>${esc(secs[e.s].name)}</small></p><p>${esc(e.d)}</p><p><b>Why it helps:</b> ${esc(e.why)}</p>${e.buy?`<p>${esc(buyText(e.buy))}: ${esc(e.buy.url)}</p>`:''}<p><small>${SITE}entries/${e.id}/</small></p></div></div>`).join('');
+  d.innerHTML=`<h1>Eco-conscious design</h1><p>${rows.length} ${rows.length===1?'entry':'entries'} · ${SITE}</p>`+rows.map(e=>`<div class="row">${e.ph?`<img src="images/small/${e.ph.file}" alt="">`:'<i></i>'}<div><h2>${esc(e.t)}</h2><p><small>${esc(secs[e.s].name)} · Carbon saving: ${e.proof}</small></p><p>${esc(e.d)}</p><p><b>Why it helps:</b> ${esc(e.why)}</p>${e.buy?`<p>${esc(buyText(e.buy))}: ${esc(e.buy.url)}</p>`:''}<p><small>${SITE}entries/${e.id}/</small></p></div></div>`).join('');
   document.body.append(d);document.body.classList.add('printing');
 }
 let back=0,from='';
