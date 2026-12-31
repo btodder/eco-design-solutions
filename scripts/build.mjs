@@ -49,11 +49,11 @@ mkdirSync(at('assets/'), {recursive: true});
 writeFileSync(at('assets/style.css'), style + `\n:root{${Object.keys(MATS).map(k => `--i-${k}:${tileUrl(k)}`).join(';\n')}}\n`);
 writeFileSync(at('assets/entry.js'), `{\n${copy}\n${read('src/entry.js')}\n}\n`);
 rmSync(at('entries/'), {recursive: true, force: true});
-const shell = read('src/entry.html'), footer = template.match(/<footer[\s\S]*<\/footer>/)[0].replace('href="#top"', 'href="#"');
+const shell = read('src/entry.html'), footerAt = home => template.match(/<footer[\s\S]*<\/footer>/)[0].replace('class="logo" href="#top"', `class="logo" href="${home}"`).replace('class="up" href="#top"', 'class="up" href="#"');
 for (const e of all) {
   mkdirSync(at(`entries/${e.id}/`), {recursive: true});
   writeFileSync(at(`entries/${e.id}/index.html`), fill(shell, {TITLE: esc(e.t), TEXT: esc(e.d), URL: `${SITE}entries/${e.id}/`,
-    WAS: e.was.length ? ` data-was="${esc(e.was.join(' '))}"` : '', FOOTER: footer, STRIP: entryStrip(e, '../../'), PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
+    WAS: e.was.length ? ` data-was="${esc(e.was.join(' '))}"` : '', FOOTER: footerAt('../../'), STRIP: entryStrip(e, '../../'), PAGE: entryPage(e, all, '../../', x => `../${x.id}/`)}) + '\n');
 }
 mkdirSync(at('about/'), {recursive: true});
 writeFileSync(at('about/index.html'), `<!DOCTYPE html>
@@ -65,7 +65,7 @@ writeFileSync(at('about/index.html'), `<!DOCTYPE html>
 </head><body>
 <header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="./" aria-current="page">About</a><a href="../before/">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
 ${about}
-<footer><div class="in end"><span>Eco-conscious design</span><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
+<footer><div class="in end"><a class="logo" href="../">Eco-conscious design</a><a class="up" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></footer>
 </body></html>
 `);
 mkdirSync(at('before/'), {recursive: true});
@@ -78,7 +78,7 @@ writeFileSync(at('before/index.html'), `<!DOCTYPE html>
 </head><body>
 <header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../about/">About</a><a href="./" aria-current="page">Before you specify</a><a href="../greenwashing/">Greenwashing</a></nav></div></header>
 ${beforePage('../')}
-${footer}
+${footerAt('../')}
 </body></html>
 `);
 mkdirSync(at('greenwashing/'), {recursive: true});
@@ -91,7 +91,7 @@ writeFileSync(at('greenwashing/index.html'), `<!DOCTYPE html>
 </head><body>
 <header class="strip"><div class="in"><nav aria-label="Main"><a class="logo" href="../">Eco-conscious design</a><a href="../about/">About</a><a href="../before/">Before you specify</a><a href="./" aria-current="page">Greenwashing</a></nav></div></header>
 ${greenPage(green, '../')}
-${footer}
+${footerAt('../')}
 </body></html>
 `);
 // Items moved off the list keep their old address

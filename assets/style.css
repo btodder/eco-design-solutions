@@ -114,6 +114,8 @@ dt+dd:last-child:not(.tags) a::before{content:"";position:absolute;inset:0}
 @media(hover:hover){.turn a:hover{border-color:var(--blue);color:var(--blue)}}
 /* footer and about page */
 footer{background:var(--fill);border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+/* the site name at the foot is the same link as the one at the top */
+footer .logo{display:flex;align-items:center;width:auto;min-height:48px;color:var(--ink);text-decoration:none}footer .logo:hover{color:var(--blue)}
 .about{padding-block:56px 72px;color:var(--dim)}.about h1{margin:0 0 32px;font-size:clamp(32px,4vw,48px);color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
 .cols h3{margin:0 0 8px;font-size:17px;color:var(--ink)}.cols p{margin:0}

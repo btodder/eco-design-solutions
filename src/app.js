@@ -126,7 +126,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.save||b.dataset.keep)toggle(b.dataset.save||b.dataset.keep);
   else if('copy' in b.dataset)copyLink(b);
   else if(b.dataset.m){const v=b.dataset.m;st.m=st.m===v?null:v;draw();results()}
-  else{const id=b.getAttribute('href').slice(1);ev.preventDefault();if(id==='top'&&!$('page').hidden&&b.closest('footer')){scrollTo({top:0});return}if(location.hash.slice(1)===id)show(id);else location.hash=id}
+  else{const id=b.getAttribute('href').slice(1);ev.preventDefault();if(id==='top'&&!$('page').hidden&&b.closest('.up')){scrollTo({top:0});return}if(location.hash.slice(1)===id)show(id);else location.hash=id}
 });
 // Saves made on an entry's own page show here after going back
 addEventListener('pageshow',e=>{if(e.persisted&&!store){saved=stored();draw()}});
